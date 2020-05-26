@@ -134,5 +134,10 @@ Reboot (You will be kicked off... wait a couple minutes before logging in)
 `ctrl+o to save, ctrl+x to exit`
 
 
+Now Linux is setup and hardened.  Let's go to how to setup the validator. 
+
+### Validator
+
+["Validator guide"](https://github.com/lightiv/SkyNet/wiki/Validator-Guide-%7C-How-To-2-of-2)
 
 
