@@ -1,0 +1,6 @@
+# Welcome to the SkyNet wiki!
+
+### This repository is for all things Akash and to document my contributions to the project. 
+
+Please use this referral link: (<a href="https://app.akash.network/signup?ref=axgb4cj28n581e5" target="_blank">SkyNet Referral Link</a>) to create your Akash account and say thank you for my efforts.  
+
