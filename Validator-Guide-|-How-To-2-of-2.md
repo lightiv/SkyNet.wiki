@@ -60,14 +60,14 @@ Add a Key using the following.  This will tie it to your <TEAM NAME>
 
 The output of the above should look like this:
 
-Enter keyring passphrase: **************  
-- name: <Team Name>  
-  type: local  
-  address: akash*****************************************  
-  pubkey: akashpub1add***********************************************  
-  mnemonic: ""  
-  threshold: 0  
-  pubkeys: []  
+> Enter keyring passphrase: **************  
+> - name: <Team Name>  
+>   type: local  
+>   address: akash*****************************************  
+>   pubkey: akashpub1add***********************************************  
+>   mnemonic: ""  
+>   threshold: 0  
+>   pubkeys: []  
 
 
 **Important** write this 24 WORD MNEMONIC phrase in a safe place.  
@@ -109,7 +109,54 @@ Persistent peers:
 
 ***
 
-#Start Your Node
+# Start Your Node
+
+#### Our preferred method is to use a service to start the node
+
+Fetch akashd location path and use it for 'WorkingDirectory' & 'ExecStart' in the next step
+
+`which ~/bin/akashd`
+
+#### The above command will output the following:
+
+> /home/<USER.NAME>/bin/akashd
+
+
+#### Make akashd a system service
+
+`sudo nano /lib/systemd/system/akashd.service`
+
+#### Paste the following into the above akashd.service files:
+
+> [Unit]  
+> Description=Akash Daemon  
+> After=network-online.target  
+> 
+> StartLimitIntervalSec=0  
+> 
+> [Service]  
+> Type=simple  
+> Restart=always  
+> User=<USER.NAME>  
+> TimeoutStopSec=90s
+> 
+> WorkingDirectory=/home/<USER.NAME>/bin/  
+> ExecStart=/home/<USER.NAME>/bin/akashd start --pruning nothing
+> 
+> [Install]  
+> WantedBy=multi-user.target
+
+#### Enable and start the system service using:
+
+`sudo systemctl enable akashd.service`  
+`sudo systemctl start akashd.service`
+
+#### For a one-time start use:
+
+`akashd start --pruning nothing
+
+
+
 
 
 
