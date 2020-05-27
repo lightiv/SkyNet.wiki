@@ -45,11 +45,7 @@ Confirm transaction before signing and broadcasting [y/N]: `y'
 
 Enter your Keyring passphrase and your your should see the following output:
 
-> {
->   "height": "0",
->   "txhash": "F7B51999CCBE4A036896D834DF20D0016CDF605A8A7DE0C7942950C3FD92B590",
->   "raw_log": "[]"
-> }
+![](https://github.com/lightiv/SkyNet/blob/master/ConfirmCreateValidatorOutput.JPG)
 
 
 
