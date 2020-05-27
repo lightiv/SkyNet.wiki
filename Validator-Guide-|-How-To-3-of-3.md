@@ -49,7 +49,8 @@ Enter your Keyring passphrase and your your should see the following output:
 
 
 ***
-## Congratulations! You should have a fully functional Akash Validator node.
+## Congratulations!   
+## You should have a fully functional Akash Validator node.
 
 
 
