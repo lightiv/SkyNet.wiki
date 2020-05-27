@@ -39,44 +39,7 @@ Check your uakt balance with your address:
 
 Enter you Keyring passphrase:.  You will receive the following output:
 
-> `gas estimate: 126228  
-> `{  
->   `"chain_id": "<CURRENT",  
->   `"account_number": "213722",  
->   `"sequence": "1",  
->   `"fee": {  
->     "amount": [],  
->     "gas": "126228"  
->   },  
->   "msgs": [  
->     {  
->       "type": "cosmos-sdk/MsgCreateValidator",  
->       "value": {  
->         "description": {  
->           "moniker": "<TeamName",  
->           "identity": "",  
->           "website": "",  
->           "security_contact": "",  
->           "details": ""  
->         },  
->         "commission": {  
->           "rate": "0.100000000000000000",  
->           "max_rate": "0.200000000000000000",  
->           "max_change_rate": "0.010000000000000000"  
->         },  
->         "min_self_delegation": "1",  
->         "delegator_address": "akash1******************************v7h",  
->         "validator_address": "akashvaloper1z************************************a",  
->         "pubkey": "akashvalconspub1z*************************************************v",  
->         "value": {  
->           "denom": "uakt",  
->           "amount": "9000000"  
->         }  
->       }  
->     }  
->   ],  
->   "memo": ""  
-> }
+![](https://github.com/lightiv/SkyNet/blob/master/CreateValidatorScript.JPG)
 
 Confirm transaction before signing and broadcasting [y/N]: `y'
 
