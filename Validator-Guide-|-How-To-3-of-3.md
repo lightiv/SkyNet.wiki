@@ -48,6 +48,8 @@ Enter your Keyring passphrase and your your should see the following output:
 ![](https://github.com/lightiv/SkyNet/blob/master/ConfirmCreateValidatorOutput.JPG)
 
 
+***
+## Congratulations! You should have a fully functional Akash Validator node.
 
 
 
