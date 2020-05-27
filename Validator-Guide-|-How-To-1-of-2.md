@@ -138,6 +138,6 @@ Now Linux is setup and hardened.  Let's go to how to setup the validator.
 
 ### Validator
 
-["Step 2: Install Akash Suite"](https://github.com/lightiv/SkyNet/wiki/Validator-Guide-%7C-How-To-2-of-2)
+["Step 2: Install Akash Suite"](https://github.com/lightiv/SkyNet/wiki/Validator-Guide-%7C-How-To-2-of-3)
 
 
