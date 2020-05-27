@@ -4,4 +4,4 @@
 
 Please use this referral link: (<a href="https://app.akash.network/signup?ref=axgb4cj28n581e5" target="_blank">SkyNet Referral Link</a>) to create your Akash account and say thank you for my efforts.  
 
-Go to our [guide](https://github.com/lightiv/SkyNet/wiki/Validator-Guide-%7C-How-To-1-of-2) for setting up a Validator
+Go to our [guide](https://github.com/lightiv/SkyNet/wiki/SkyNet-%7C-Home) for setting up a Validator
