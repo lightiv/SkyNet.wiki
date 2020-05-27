@@ -154,7 +154,7 @@ Fetch akashd location path and use it for 'WorkingDirectory' & 'ExecStart' in th
 `akashd start --pruning nothing
 
 
-
+## [Create the Validator](https://github.com/lightiv/SkyNet/wiki/Validator-Guide-%7C-How-To-3-of-3)
 
 
 
