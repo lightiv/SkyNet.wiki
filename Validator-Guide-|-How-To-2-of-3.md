@@ -90,22 +90,20 @@ It is the only way to recover your account if you ever forget your password.
 
 In the file you just opened, find the following section and add the seed and persistent peer nodes, the values should be separated by a comma (,) for each key:
 
-`seeds = "331db71f20be13da096a8c2e4fbb8106cd7077e8@147.75.62.73:26656,cf9b4ab767f245062f664cf3cc6aa06c082af106@67.207.70.48:26656,e58583366339344c92161e92602f40fa4163edf9@86.109.15.49:26656"`
+`seeds = "331db71f20be13da096a8c2e4fbb8106cd7077e8@147.75.62.73:26656"`
 
 
-`persistent_peers = "b29c405d575b76795150cf9b26e44a7b51e72dd8@157.245.119.72:26656,c7c3f86b35dee13958190b301f7f3b8de137fa9e@167.71.138.117:26656"
-`
+`persistent_peers = "9f6a910a640789fe34fba787587f6a1aba9dd178@147.75.76.41:26656,42b56fa219ca6800f3b20bd117a8510c62e05d61@147.75.69.249:26656"`
 
 The above configuration will sync your node with below set of seeds nodes and persistent peers:
 
 Seed nodes:  
      •	331db71f20be13da096a8c2e4fbb8106cd7077e8@147.75.62.73:26656  
-     •	cf9b4ab767f245062f664cf3cc6aa06c082af106@67.207.70.48:26656  
-     •	e58583366339344c92161e92602f40fa4163edf9@86.109.15.49:26656  
+ 
 
 Persistent peers:  
-     •	b29c405d575b76795150cf9b26e44a7b51e72dd8@157.245.119.72:26656  
-     •	c7c3f86b35dee13958190b301f7f3b8de137fa9e@167.71.138.117:26656  
+     •	9f6a910a640789fe34fba787587f6a1aba9dd178@147.75.76.41:26656  
+     •	42b56fa219ca6800f3b20bd117a8510c62e05d61@147.75.69.249:26656  
 
 ***
 
