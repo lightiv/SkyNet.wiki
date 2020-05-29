@@ -93,7 +93,7 @@ Disable firewall
 
 Set defaults for incoming/outgoing ports
 
-`ufw default deny incoming`
+`ufw default deny incoming`  
 `ufw default allow outgoing`
 
 Open ssh port
@@ -106,7 +106,7 @@ Double-check the port you chose for ssh was the same as what you set in /etc/ssh
 
 Re-enable the firewall
 
-`ufw enable`
+`ufw enable`  
 `ufw status verbose`
 
 Double-check your new user is in the sudo group
