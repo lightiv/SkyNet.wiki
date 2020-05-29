@@ -2,6 +2,8 @@
 
 ### This repository is for all things Akash and to document my contributions to the project. 
 
+#### You can help out SkyNet by delegating to us.  
+
 Please use this referral link: (<a href="https://app.akash.network/signup?ref=axgb4cj28n581e5" target="_blank">SkyNet Referral Link</a>) to create your Akash account and say thank you for my efforts.  
 
 ## Click here to go to the [Akash Validator Installation Guide](https://github.com/lightiv/SkyNet/wiki/Validator-Guide-%7C-How-To-1-of-3)
