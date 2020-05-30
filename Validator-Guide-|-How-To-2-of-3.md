@@ -82,7 +82,7 @@ It is the only way to recover your account if you ever forget your password.
 
 #### Fetch released Genesis into akaskd's config directory
 
-`curl -s https://raw.githubusercontent.com/ovrclk/net/master/centauri/genesis.json > ~/.akashd/config/genesis.json`
+`curl -s https://raw.githubusercontent.com/ovrclk/net/master/centauri-2/genesis.json > ~/.akashd/config/genesis.json`
 
 #### Add seed nodes and persistent peers in config.toml
 
