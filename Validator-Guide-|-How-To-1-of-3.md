@@ -70,8 +70,8 @@ Set new user shell to bash
 
 ### Update Our Linux Installation
 
-`sudo apt update`
-`sudo apt upgrade`
+`sudo apt update`  
+`sudo apt upgrade`  
 `sudo apt install -y build-essential libssl-dev`
 
 ### Change default ssh port
