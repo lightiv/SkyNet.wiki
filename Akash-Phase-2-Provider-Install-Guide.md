@@ -45,9 +45,11 @@ The above command will create the necessary configurations under ~/.akashd with 
 
 Add a Key using the following.  This will tie it to your <TEAM NAME>
 
-`export TEAM=<TEAM NAME>`  
-`akashctl keys add $TEAM`   
-`    -- keyring passphrase: **************`  
+```
+export TEAM=<TEAM NAME>  
+akashctl keys add $TEAM   
+-- keyring passphrase: **************
+```  
 
 **Important:** Memorize your Keyring Passphrase and store it in a safe place should you forget it. **
 
