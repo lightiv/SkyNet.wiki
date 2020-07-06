@@ -107,8 +107,10 @@ Create the provider:
 
 First create the “provider.yaml”
 	
-	`cd ~/`
-	`nano ~/.akashd/config/provider.yaml`
+```
+	cd ~/
+	nano ~/.akashd/config/provider.yaml
+```
 
 Paste the following:
 
