@@ -8,4 +8,6 @@ Please use this referral link: (<a href="https://app.akash.network/signup?ref=ax
 
 ## Click here to go to the [Akash Validator Installation Guide](https://github.com/lightiv/SkyNet/wiki/Validator-Guide-%7C-How-To-1-of-3)
 
+## Click here to go to the [Akash Phase 2 Provider Installation Guide](https://github.com/lightiv/SkyNet/wiki/Akash-Phase-2-Provider-Install-Guide)
+
 ## Click here to go to the [Akashian Challenge Phase 2 - Update 01](https://github.com/lightiv/SkyNet/wiki/Phase-2-Update-%231-(Day-1-&-2))
