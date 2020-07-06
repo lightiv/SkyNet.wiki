@@ -117,7 +117,7 @@ Paste the following:
           - key: challenge
           value: phase2
           - key: team-name
-          value: your-team-name-here
+          value: <your-actual-team-name-here>
           - key: region
           value: us-west
 ```
