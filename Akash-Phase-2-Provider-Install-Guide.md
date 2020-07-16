@@ -141,7 +141,7 @@ Paste the following:
 Send the transaction:
 
 ```
-akashctl tx provider create ~/.akashd/config/provider.yaml --from TeamName --chain-id testnet-v3 --fees 5000akash --fees 5000akash --node "tcp://rpc.akashtest.net:26657"
+akashctl tx provider create ~/.akashd/config/provider.yaml --from TeamName --chain-id testnet-v3 --fees 5000akash --node "tcp://rpc.akashtest.net:26657"
 ```
 
 •	To update provider information, change ‘create’ to ‘update’.  Note the above command will use Akash' node to execute the command
