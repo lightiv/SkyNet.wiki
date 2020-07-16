@@ -125,7 +125,8 @@ First create the “provider.yaml”
 
 Paste the following:
 
-```	host: http://localhost:8080
+```	
+        host: http://localhost:8080
         attributes:
           - key: challenge
           value: phase2
