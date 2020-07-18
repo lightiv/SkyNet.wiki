@@ -216,7 +216,7 @@ akashd start provider run --from <MyKey>
 ### Note the above is for the provider daemon.  Greater success was obtain by running the commands again Akash's servers such as with the following:
 
 ```
-akashctl tx provider create ~/.akashd/config/provider.yaml --from TeamName --chain-id testnet-v3 --fees 5000akash --fees 5000akash --node "tcp://rpc.akashtest.net:26657"
+akashctl tx provider create ~/.akashd/config/provider.yaml --from TeamName --chain-id testnet-v3 --fees 5000akash --node "tcp://rpc.akashtest.net:26657"
 ```
 
 #### With any command you would run add the '--node "tcp://rpc.akashtest.net:26657"' so that it runs against Akash's node
