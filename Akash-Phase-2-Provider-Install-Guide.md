@@ -195,7 +195,7 @@ sudo nano /lib/systemd/system/akashd_provider.service
 > TimeoutStopSec=90s
 > 
 > WorkingDirectory=/home/<USER.NAME>/bin/  
-> ExecStart=/home/<USER.NAME>/bin/akashd start provider run --from <MyKey>
+> ExecStart=/home/<USER.NAME>/bin/akashctl provider run --from <MyKey> --node "tcp://rpc.akashtest.net:26657"
 > 
 > [Install]  
 > WantedBy=multi-user.target
@@ -210,7 +210,7 @@ sudo systemctl start akashd.service
 #### For a one-time start use:
 
 ```
-akashd start provider run --from <MyKey>
+akashctl provider run --from <MyKey> --node "tcp://rpc.akashtest.net:26657"
 ```
 
 ### Note the above is for the provider daemon.  Greater success was obtain by running the commands again Akash's servers such as with the following:
