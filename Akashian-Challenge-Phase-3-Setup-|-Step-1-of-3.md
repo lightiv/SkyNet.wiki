@@ -137,4 +137,4 @@ Reboot (You will be kicked off... wait a couple minutes before logging in)
 Now Linux is setup and hardened.  Let's go to how to setup the validator. 
 
 
-### ["Step 2: Install Akash Suite"](https://github.com/lightiv/SkyNet/wiki/Validator-Guide-%7C-How-To-2-of-3)
+### ["Step 2: Install Akash Suite & Provider Services"](https://github.com/lightiv/SkyNet/wiki/Akashian-Challenge-Phase-3-Setup-%7C-Step-2-of-3-%7C-Create-&-Run-Provider-in-a-Kubernetes-Environment)
