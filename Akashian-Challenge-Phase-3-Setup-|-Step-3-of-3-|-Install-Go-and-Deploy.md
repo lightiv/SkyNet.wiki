@@ -95,3 +95,16 @@ This command downloads a test image and runs it in a container. When the contain
 ### UPGRADE DOCKER ENGINE
 
 To upgrade Docker Engine, first run sudo apt-get update, then follow the [installation instructions](https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository), choosing the new version you want to install.
+
+## Uninstall the Docker Engine
+
+Uninstall the Docker Engine, CLI, and Containerd packages:
+```
+sudo apt-get purge docker-ce docker-ce-cli containerd.io
+```
+
+Images, containers, volumes, or customized configuration files on your host are not automatically removed. To delete all images, containers, and volumes:
+```
+sudo rm -rf /var/lib/docker
+```
+
