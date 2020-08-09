@@ -98,13 +98,13 @@ To upgrade Docker Engine, first run sudo apt-get update, then follow the [instal
 
 ## Uninstall the Docker Engine
 
-Uninstall the Docker Engine, CLI, and Containerd packages:
+1. Uninstall the Docker Engine, CLI, and Containerd packages:
 ```
 sudo apt-get purge docker-ce docker-ce-cli containerd.io
 ```
 
-Images, containers, volumes, or customized configuration files on your host are not automatically removed. To delete all images, containers, and volumes:
+2. Images, containers, volumes, or customized configuration files on your host are not automatically removed. To delete all images, containers, and volumes:
 ```
 sudo rm -rf /var/lib/docker
 ```
-
+You must delete any edited configuration files manually.
