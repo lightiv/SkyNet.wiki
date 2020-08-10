@@ -108,3 +108,12 @@ sudo apt-get purge docker-ce docker-ce-cli containerd.io
 sudo rm -rf /var/lib/docker
 ```
 You must delete any edited configuration files manually.
+
+## Install Deploy app
+This is needed for deploying applications to the Akash Network
+
+Get and install Deploy on your box
+```
+https://github.com/ovrclk/deploy.git && cd deploy && make build && ./build/deploy
+```
+
