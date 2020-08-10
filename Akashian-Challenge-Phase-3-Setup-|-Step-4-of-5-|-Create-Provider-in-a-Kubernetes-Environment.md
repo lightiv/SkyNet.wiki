@@ -97,20 +97,12 @@ kubectl kustomize . | kubectl apply -f-
 ./bin/akashctl provider status --provider "$(./bin/akashctl keys show provider -a)"
 ```
 
-## Install Deploy app
-This is needed for deploying applications to the Akash Network
-
-Get and install Deploy on your box
-```
-https://github.com/ovrclk/deploy.git && cd deploy && make build && ./build/deploy
-```
+## Fund Your Deployment Account:
 
 Create a deployment key
 ```
 ./bin/akashctl keys add deploy
 ```
-
-## Fund Your Deployment Account:
 
 View your address and use it to fund your deployment account:
 
