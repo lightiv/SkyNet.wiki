@@ -118,6 +118,32 @@ Check to make sure your account has been funded:
 ./bin/akashctl query account "$(./bin/akashctl keys show deploy -a)"
 ```
 
+## Download the Akash SDL file
 
+This file is the deployment request from the tenant
+```
+curl -s -o deployment.yaml https://raw.githubusercontent.com/ovrclk/akash/master/_docs/examples/provider/deployment.yaml
+```
+
+## Customize the SDL file
+```
+sed -i.bak "s/us-west/us-west-demo-$(whoami)/g" deployment.yaml
+```
+## Create a Deployment
+
+Note this is the tenant placing an order on the DEX
+```
+./bin/akashctl tx deployment create deployment.yaml --from deploy
+```
+
+## View the Order on the DEX
+```
+./bin/akashctl query market order list --owner "$(./bin/akashctl keys show deploy -a)"
+```
+
+## View DEX bids on the Order
+```
+./bin/akashctl query market bid list --owner "$(./bin/akashctl keys show deploy -a)"
+```
 
 ***
