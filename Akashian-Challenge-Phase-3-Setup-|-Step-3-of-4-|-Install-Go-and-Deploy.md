@@ -117,3 +117,5 @@ Get and install Deploy on your box
 https://github.com/ovrclk/deploy.git && cd deploy && make build && ./build/deploy
 ```
 
+### ["Step 4 of 4 | Create Provider in a Kubernetes Environment"](https://github.com/lightiv/SkyNet/wiki/Akashian-Challenge-Phase-3-Setup-%7C-Step-4-of-4-%7C-Create-Provider-in-a-Kubernetes-Environment)
+***
