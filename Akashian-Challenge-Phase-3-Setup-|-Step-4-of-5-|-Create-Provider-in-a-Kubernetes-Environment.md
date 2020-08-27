@@ -146,4 +146,39 @@ Note this is the tenant placing an order on the DEX
 ./bin/akashctl query market bid list --owner "$(./bin/akashctl keys show deploy -a)"
 ```
 
+## View Leases
+```
+./bin/akashctl query market lease list --owner "$(./bin/akashctl keys show deploy -a)"
+```
+
+## Capture Deployment Sequence
+### note: This can be set when creating the deployment. It defaults to the block height at that time.
+
+```
+DSEQ="$(./bin/akashctl query market lease list --owner "$(./bin/akashctl keys show deploy -a)" | jq -r '.[0].id.dseq')"
+```
+
+## Send Manifest
+```
+./bin/akashctl provider send-manifest deployment.yaml --dseq "$DSEQ" --oseq 1 --gseq 1 --owner "$(./bin/akashctl keys show deploy -a)" --provider "$(./bin/akashctl keys show provider -a)"
+```
+
+## View Lease Status
+```
+./bin/akashctl provider lease-status --dseq "$DSEQ" --oseq 1 --gseq 1 --owner "$(./bin/akashctl keys show deploy -a)" --provider "$(./bin/akashctl keys show provider -a)"
+```
+
+## View Site
+```
+./bin/akashctl provider lease-status --dseq "$DSEQ" --oseq 1 --gseq 1 --owner "$(./bin/akashctl keys show deploy -a)" --provider "$(./bin/akashctl keys show provider -a)" | jq -r '.services[0].uris[0]' | \
+  while read -r line; do 
+    open "http://$line" 
+  done
+```
+
+## Delete Deployment
+```
+./bin/akashctl tx deployment close --dseq $DSEQ --from deploy
+```
+
 ***
