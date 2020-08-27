@@ -138,3 +138,6 @@ Now Linux is setup and hardened.  Let's go to how to setup the validator.
 
 
 ### ["Step 2: Install Akash Suite & Provider Services"](https://github.com/lightiv/SkyNet/wiki/Akashian-Challenge-Phase-3-Setup-%7C-Step-2-of-3-%7C-Create-&-Run-Provider-in-a-Kubernetes-Environment)
+
+
+### ["Akashian Challenge Phase 3 Setup | Step 2 of 4 | Install Akash Suite"](https://github.com/lightiv/SkyNet/wiki/Akashian-Challenge-Phase-3-Setup-%7C-Step-2-of-4-%7C-Install-Akash-Suite)
