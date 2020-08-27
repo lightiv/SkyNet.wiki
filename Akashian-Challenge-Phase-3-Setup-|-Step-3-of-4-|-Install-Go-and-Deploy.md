@@ -1,4 +1,4 @@
-# Install Docker
+## Install Docker
 
 [From Docker Docs Website](https://docs.docker.com/engine/install/ubuntu/)
 
