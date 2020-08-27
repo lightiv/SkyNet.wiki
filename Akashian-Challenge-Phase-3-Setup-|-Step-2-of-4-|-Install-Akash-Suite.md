@@ -1,4 +1,4 @@
-# Install Akash Suite
+## Install Akash Suite
 
 We are going to use the binaries, install the latest version via godownloader with:
 
