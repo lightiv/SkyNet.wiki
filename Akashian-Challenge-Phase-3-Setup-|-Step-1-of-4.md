@@ -106,8 +106,8 @@ Double-check the port you chose for ssh was the same as what you set in /etc/ssh
 
 Re-enable the firewall
 
-`ufw enable`  
-`ufw status verbose`
+`sudo ufw enable`  
+`sudo ufw status verbose`
 
 Double-check your new user is in the sudo group
 
