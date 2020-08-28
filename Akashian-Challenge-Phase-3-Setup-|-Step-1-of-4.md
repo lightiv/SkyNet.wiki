@@ -37,8 +37,8 @@ See below if using Digital Ocean for vps
 
 ## Crate non-root user
 
-```useradd <USERNAME> && passwd <USERNAME> 
-usermod -aG sudo <USERNAME>```
+`useradd <USERNAME> && passwd <USERNAME>`
+`usermod -aG sudo <USERNAME>`
 
 Give permissions to new user (please type sudo here... even as root user)
 sudo visudo
