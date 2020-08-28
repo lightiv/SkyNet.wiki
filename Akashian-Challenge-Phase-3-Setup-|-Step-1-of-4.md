@@ -37,8 +37,8 @@ See below if using Digital Ocean for vps
 
 ## Crate non-root user
 
-`useradd <USERNAME> && passwd <USERNAME>`  
-`usermod -aG sudo <USERNAME>`
+```useradd <USERNAME> && passwd <USERNAME> 
+usermod -aG sudo <USERNAME>```
 
 Give permissions to new user (please type sudo here... even as root user)
 sudo visudo
@@ -89,16 +89,16 @@ e.g. "Port 2222"
 
 Disable firewall
 
-`ufw disable`
+`sudo ufw disable`
 
 Set defaults for incoming/outgoing ports
 
-`ufw default deny incoming`  
-`ufw default allow outgoing`
+`sudo ufw default deny incoming`  
+`sudo ufw default allow outgoing`
 
 Open ssh port
 
-`ufw allow from any to any port <CHOOSE A PORT BETWEEN 1024 AND 65535 | Same port as above> proto tcp`
+`sudo ufw allow from any to any port <CHOOSE A PORT BETWEEN 1024 AND 65535 | Same port as above> proto tcp`
 
 Double-check the port you chose for ssh was the same as what you set in /etc/ssh/sshd_config
 
