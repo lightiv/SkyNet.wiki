@@ -11,7 +11,7 @@ cd ~/
 INSTALL TO. ‘/bin’ WITH:
 
 ```
-curl -sSfL https://raw.githubusercontent.com/ovrclk/akash/master/godownloader.sh | sh
+curl https://raw.githubusercontent.com/ovrclk/akash/v0.7.8-rc3/godownloader.sh | sh
 ```
 The final step is to make sure that the akash binaries are available in your shell PATH.  
 > This [page](https://stackoverflow.com/questions/14637979/how-to-permanently-set-path-on-linux-unix) contains instructions for setting the PATH on Linux.
