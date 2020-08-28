@@ -118,8 +118,6 @@ curl -s -o kustomization.yaml https://raw.githubusercontent.com/ovrclk/akash/mas
 
 ## Configure the Node:
 
-### Download the Genesis and Sync with Seed Nodes
-
 #### Fetch released Genesis into akaskd's config directory
 
 ```
