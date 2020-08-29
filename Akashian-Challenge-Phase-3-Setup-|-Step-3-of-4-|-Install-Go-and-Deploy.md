@@ -110,6 +110,22 @@ sudo rm -rf /var/lib/docker
 ```
 You must delete any edited configuration files manually.
 
+## Install GO
+
+download the latest version of go for you installation. 
+```
+https://golang.org/dl/
+cd ~/
+wget https://golang.org/dl/go1.15.linux-amd64.tar.gz
+```
+
+Extract it into /usr/local, creating a Go tree in /usr/local/go.
+```
+sudo tar -C /usr/local -xzf go$VERSION.$OS-$ARCH.tar.gz
+```
+Add /usr/local/go/bin to the PATH environment variable. You can do this by adding this line to your /etc/profile
+
+
 ## Install Deploy app
 This is needed for deploying applications to the Akash Network
 
