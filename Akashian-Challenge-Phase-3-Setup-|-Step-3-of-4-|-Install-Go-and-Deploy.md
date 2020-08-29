@@ -121,9 +121,34 @@ wget https://golang.org/dl/go1.15.linux-amd64.tar.gz
 
 Extract it into /usr/local, creating a Go tree in /usr/local/go.
 ```
-sudo tar -C /usr/local -xzf go$VERSION.$OS-$ARCH.tar.gz
+sudo tar -C /usr/local -xzf go1.15.linux-amd64.tar.gz
 ```
-Add /usr/local/go/bin to the PATH environment variable. You can do this by adding this line to your /etc/profile
+Add /usr/local/go/bin to the PATH environment variable. We did this in Step 2 of this guide
+
+### Test your installation
+
+Create a file named hello.go that looks like:
+```
+package main
+
+import "fmt"
+
+func main() {
+	fmt.Printf("hello, world\n")
+}
+```
+
+Then build it with the go tool:
+```
+go build hello.go
+```
+
+The command above will build an executable named hello.exe in the current directory alongside your source code. Execute it to see the greeting:
+```
+hello
+```
+
+If you see the "hello, world" message then your Go installation is working.
 
 
 ## Install Deploy app
