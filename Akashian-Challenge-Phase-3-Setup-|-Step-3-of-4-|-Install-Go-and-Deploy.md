@@ -159,8 +159,6 @@ Get and install Deploy on your box
 git clone https://github.com/ovrclk/deploy.git && cd deploy && make build && ./build/deploy
 ```
 
-### ["Step 4 of 4 | Create Provider in a Kubernetes Environment"](https://github.com/lightiv/SkyNet/wiki/Akashian-Challenge-Phase-3-Setup-%7C-Step-4-of-4-%7C-Create-Provider-in-a-Kubernetes-Environment)
-
 Deploy will install and you will see a lot of output ending with the following its options:
 
 >deploy aids in the deployment of dockerized applications on the akash network
@@ -168,4 +166,7 @@ Deploy will install and you will see a lot of output ending with the following i
 >Usage:
 >  deploy [command]
 
+
+
+### ["Step 4 of 4 | Create Provider in a Kubernetes Environment"](https://github.com/lightiv/SkyNet/wiki/Akashian-Challenge-Phase-3-Setup-%7C-Step-4-of-4-%7C-Create-Provider-in-a-Kubernetes-Environment)
 ***
