@@ -111,6 +111,10 @@ It is the only way to recover your account if you ever forget your password.
 
 <24 WORD MNEMONIC>
 
+#### Go to the faucet and request funds with the new address you just created.  You will need funds later in this guide
+
+[Akash Faucet by Vitwit](https://akash.vitwit.com/faucet)
+
 ## Download the Kustomization Configuration
 ```
 curl -s -o kustomization.yaml https://raw.githubusercontent.com/ovrclk/akash/master/_docs/examples/provider/kustomization.yaml
