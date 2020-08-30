@@ -115,6 +115,12 @@ It is the only way to recover your account if you ever forget your password.
 
 [Akash Faucet by Vitwit](https://akash.vitwit.com/faucet)
 
+#### Verify you received funds:
+
+```
+akashctl query account <address from above> --node "tcp://rpc.akashtest.net:26657"
+```
+
 ## Download the Kustomization Configuration
 ```
 curl -s -o kustomization.yaml https://raw.githubusercontent.com/ovrclk/akash/master/_docs/examples/provider/kustomization.yaml
