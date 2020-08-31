@@ -15,11 +15,11 @@ Paste the following:
         host: http://localhost:8080
         attributes:
           - key: challenge
-          value: phase2
+            value: phase2
           - key: team-name
-          value: <your-actual-team-name-here>
+            value: <your-actual-team-name-here>
           - key: region
-          value: us-west
+            value: us-west
 ```
 
 ## Create Your Provider and Send to the Network
