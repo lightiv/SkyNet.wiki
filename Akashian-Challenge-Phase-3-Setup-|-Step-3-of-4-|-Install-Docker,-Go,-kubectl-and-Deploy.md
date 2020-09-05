@@ -172,6 +172,25 @@ Test to ensure the version you installed is up-to-date:
 kubectl version --client
 ```
 
+## Install jq
+Download the binary:
+```
+wget https://github.com/stedolan/jq/releases/download/jq-1.6/jq-linux64
+```
+
+Make the kubectl binary executable
+```
+cp jq-linux64 jq
+chmod +x ./jq
+```
+
+Move the binary in to your PATH.
+```
+sudo cp jq /usr/local/bin/
+```
+
+Make file executable.  
+
 ## Install Deploy app
 This is needed for deploying applications to the Akash Network
 
