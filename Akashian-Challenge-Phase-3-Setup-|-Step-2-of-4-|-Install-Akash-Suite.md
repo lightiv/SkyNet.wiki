@@ -134,6 +134,6 @@ curl -s -o kustomization.yaml https://raw.githubusercontent.com/ovrclk/akash/mas
 curl -s curl https://raw.githubusercontent.com/ovrclk/net/master/latest/genesis.json > ~/.akashd/config/genesis.json
 ```
 
-### ["Step 3 of 4 | Install Go and Deploy"](https://github.com/lightiv/SkyNet/wiki/Akashian-Challenge-Phase-3-Setup-%7C-Step-3-of-4-%7C-Install-Go-and-Deploy)
+### ["Step 3 of 4 | Install Go and Deploy"](https://github.com/lightiv/SkyNet/wiki/Akashian-Challenge-Phase-3-Setup-%7C-Step-3-of-4-%7C-Install-Docker,-Go,-kubectl-and-Deploy)
 ***
 
