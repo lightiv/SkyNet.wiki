@@ -178,9 +178,14 @@ Download the binary:
 wget https://github.com/stedolan/jq/releases/download/jq-1.6/jq-linux64
 ```
 
-Make the kubectl binary executable
+
+Rename the download file to jq:
 ```
 cp jq-linux64 jq
+```
+
+Make the jq binary executable
+```
 chmod +x ./jq
 ```
 
@@ -189,7 +194,10 @@ Move the binary in to your PATH.
 sudo cp jq /usr/local/bin/
 ```
 
-Make file executable.  
+## Install Kustomize
+```
+curl -s "https://raw.githubusercontent.com/kubernetes-sigs/kustomize/master/hack/install_kustomize.sh"  | bash
+```
 
 ## Install Deploy app
 This is needed for deploying applications to the Akash Network
