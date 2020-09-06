@@ -164,7 +164,7 @@ chmod +x ./kubectl
 
 Move the binary in to your PATH.
 ```
-sudo mv ./kubectl /usr/local/bin/kubectl
+sudo mv ./kubectl /usr/local/bin
 ```
 
 Test to ensure the version you installed is up-to-date:
