@@ -121,7 +121,7 @@ wget https://golang.org/dl/go1.15.2.linux-amd64.tar.gz
 
 Extract it into /usr/local, creating a Go tree in /usr/local/go.
 ```
-sudo tar -C /usr/local -xzf go1.15.linux-amd64.tar.gz
+sudo tar -C /usr/local -xzf go1.15.2.linux-amd64.tar.gz
 ```
 Add /usr/local/go/bin to the PATH environment variable. We did this in Step 2 of this guide
 
