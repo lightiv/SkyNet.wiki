@@ -116,7 +116,7 @@ download the latest version of go for you installation.
 ```
 https://golang.org/dl/
 cd ~/
-wget https://golang.org/dl/go1.15.linux-amd64.tar.gz
+wget https://golang.org/dl/go1.15.2.linux-amd64.tar.gz
 ```
 
 Extract it into /usr/local, creating a Go tree in /usr/local/go.
