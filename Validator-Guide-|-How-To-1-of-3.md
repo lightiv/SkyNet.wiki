@@ -58,7 +58,7 @@ Add directory and permissions
 
 Copy pub key to new user
 
-`rsync --archive --chown=<USERNAME>:<USERNAME> ~/.ssh/home/<USERNAME>`
+`rsync --archive --chown=<USERNAME>:<USERNAME> ~/.ssh /home/<USERNAME>`
 
 Set new user shell to bash
 
