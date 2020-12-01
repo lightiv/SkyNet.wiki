@@ -133,6 +133,12 @@ Reboot (You will be kicked off... wait a couple minutes before logging in)
 
 `ctrl+o to save, ctrl+x to exit`
 
+### Change Hostname
+
+Change this to something identifiable to you
+
+`sudo hostnamectl set-hostname <NEW_HOSTNAME>`
+
 
 Now Linux is setup and hardened.  Let's go to how to setup the validator. 
 
