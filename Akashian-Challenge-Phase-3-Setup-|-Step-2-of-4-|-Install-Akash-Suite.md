@@ -20,7 +20,7 @@ The final step is to make sure that the akash binaries are available in your she
 
 Go to the bottom of the file and add/edit (~/bin might already be there):
 
-`export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/usr/local/go/bin:/sbin:/bin:/snap/bin:~/bin"`
+`export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/usr/local/go/bin:/sbin:/bin:/snap/bin:~/bin:/usr/local/go/bin"`
 
 Save the file and type:
 
