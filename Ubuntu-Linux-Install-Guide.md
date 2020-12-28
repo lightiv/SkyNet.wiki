@@ -40,6 +40,10 @@ Change this to something identifiable to you
 
 `sudo hostnamectl set-hostname <NEW_HOSTNAME>`
 
+Reboot (You will be kicked off... wait a couple minutes before logging in)
+
+`reboot`
+
 ## Create non-root user
 
 `useradd <USERNAME> && passwd <USERNAME>`  
