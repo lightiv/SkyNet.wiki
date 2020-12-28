@@ -77,6 +77,7 @@ Set new user shell to bash
 
 `sudo apt update`  
 `sudo apt upgrade`  
+`sudo apt install unzip`
 `sudo apt install -y build-essential libssl-dev`
 
 ### Change default ssh port
