@@ -95,9 +95,9 @@ Set defaults for incoming/outgoing ports
 `ufw default deny incoming`  
 `ufw default allow outgoing`
 
-Open ssh port
+Open ssh port (We are only allowing connection from our own IP)
 
-`ufw allow from any to any port <CHOOSE A PORT BETWEEN 1024 AND 65535 | Same port as above> proto tcp`
+`ufw allow from <IP you will login from> to any port <CHOOSE A PORT BETWEEN 1024 AND 65535 | Same port as above> proto tcp`
 
 Double-check the port you chose for ssh was the same as what you set in /etc/ssh/sshd_config
 
