@@ -139,6 +139,9 @@ Reboot (You will be kicked off... wait a couple minutes before logging in)
 
 `ctrl+o to save, ctrl+x to exit`
 
+Reboot (You will be kicked off... wait a couple minutes before logging in)
+
+`reboot`
 
 #### Now Linux is setup and hardened. Lets move to the next step which could be any of the following:
 
