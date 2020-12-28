@@ -34,7 +34,13 @@ See below if using Digital Ocean for vps
 
 `ssh -i ~/.ssh/<YOUR SSH PRIVATE KEY> root@<YOUR VPS PUBLIC IP ADDRESS>`
 
-## Crate non-root user
+### Change Hostname
+
+Change this to something identifiable to you
+
+`sudo hostnamectl set-hostname <NEW_HOSTNAME>`
+
+## Create non-root user
 
 `useradd <USERNAME> && passwd <USERNAME>`  
 `usermod -aG sudo <USERNAME>`
@@ -131,12 +137,6 @@ Reboot (You will be kicked off... wait a couple minutes before logging in)
 (Change "PermitRootLogin" from "yes" to "no")
 
 `ctrl+o to save, ctrl+x to exit`
-
-### Change Hostname
-
-Change this to something identifiable to you
-
-`sudo hostnamectl set-hostname <NEW_HOSTNAME>`
 
 
 #### Now Linux is setup and hardened. Lets move to the next step which could be any of the following:
