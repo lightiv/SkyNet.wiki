@@ -133,7 +133,7 @@ Reboot (You will be kicked off... wait a couple minutes before logging in)
 
 ### Sign-in as non-root user
 
-`ssh -i ~/.ssh/<YOUR SSH PRIVATE KEY> <USERNAME>@<YOUR VPS PUBLIC IP ADDRESS> -p <SSH PORT>`
+`ssh -p <SSH PORT> -i ~/.ssh/<YOUR SSH PRIVATE KEY> <USERNAME>@<YOUR VPS PUBLIC IP ADDRESS>`
 
 ### Disable root login
 
