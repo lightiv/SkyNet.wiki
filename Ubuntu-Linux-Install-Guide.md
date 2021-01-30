@@ -40,6 +40,17 @@ Change this to something identifiable to you
 
 `sudo hostnamectl set-hostname <NEW_HOSTNAME>`
 
+Edit the hosts file to add your new hostname to the 127.0.0.1.  Replace the old hostname with the new ont."
+
+`sudo nano /etc/hosts`
+
+Change the following line:
+
+127.0.0.1 <OLD_HOST_NAME> to
+`127.0.0.1 SkyNet-Provider`
+
+`Type ctrl+o to save, ctrl+x to exit`
+
 Reboot (You will be kicked off... wait a couple minutes before logging in)
 
 `reboot`
