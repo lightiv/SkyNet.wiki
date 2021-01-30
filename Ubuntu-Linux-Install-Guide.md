@@ -69,7 +69,7 @@ Copy pub key to new user
 
 `rsync --archive --chown=<USERNAME>:<USERNAME> ~/.ssh /home/<USERNAME>`
 
-Set new user shell to bash
+Set new user's login shell to bash
 
 `chsh -s /bin/bash <USERNAME>`
 
