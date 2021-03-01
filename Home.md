@@ -6,6 +6,12 @@
 
 Please use this referral link: (<a href="https://app.akash.network/signup?ref=axgb4cj28n581e5" target="_blank">SkyNet Referral Link</a>) to create your Akash account and say thank you for my efforts.  
 
+Configure a Tendermint/Cosmos best practices Sentry/Validator:
+
+## Click here to go to the [Akash Validator Installation Guide. Applicable to all Cosmos SDK Sentries/Validators](https://github.com/lightiv/SkyNet/wiki/Ubuntu-Linux-Install-Guide)
+
+***
+
 ## Click here to go to the [Akash Validator Installation Guide](https://github.com/lightiv/SkyNet/wiki/Validator-Guide-%7C-How-To-1-of-3)
 
 ## Click here to go to the [Akash Phase 2 Provider Installation Guide](https://github.com/lightiv/SkyNet/wiki/Akash-Phase-2-Provider-Install-Guide)
