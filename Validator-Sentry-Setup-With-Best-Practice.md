@@ -54,40 +54,30 @@ Inbound:
 
 ***
 
-### Install the Akash Binaries 
-
-INSTALL TO. ‘~/bin/’ WITH:
-
-Download the binaries
-
-```wget https://github.com/ovrclk/akash/releases/download/v0.10.0/akash_0.10.0_linux_amd64.zip```
-
-Install:
-
-```
-cd ~/
-
-mkdir bin 
-
-unzip akash_0.10.0.zip  
-
-mv ~/akash_0.10.0_linux_amd64/akash* ~/bin  
-
-rm akash_0.10.0_linux_amd64 –r -f  
-
-rm akash_0.10.0*.zip  
-```
-
 ### Next we are going to configure our ```.profile``` or ```~/.bash_profile``` and ```~/.bashrc``` files.
 
 Note that ```.profile/.bash_profile``` should be called when you logon to a Linux session.  ```.bashrc``` will be called from ```.profile/.bash_profile```  This include when your start Akash as a service.
 
 ### Insert the following lines at the bottom of your ```.bashrc``` file:
 
+To open/create the file:  
+
+```nano ~/.bashrc```
+
 ```
 ulimit -n 65530
 
-export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin:~/bin:/home/lightiv/.local/bin"
+# The following ```go``` statements are option for the optional ```golang``` install below
+export GOROOT=/usr/local/go
+export GOPATH=/home/lightiv/go
+export GOBIN=$GOPATH/bin
+export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/usr/local/go/bin:~/go/bin:/sbin:/bin:/snap/bin:~/bin:/home/lightiv/.local/bin:$GOROOT/bin:$GOPATH/bin:$GOBIN:$PATH"
+```
+
+To save the file:
+```
+CTRL+o and ENTER
+CTRL+x
 ```
 
 ### The following is optional but will give your a colorful terminal window.  Note for my Google Cloud instance, this was already there so just add the above two lines to the bottom of the ```.bashrc``` file:  
@@ -195,6 +185,11 @@ fi
 ```  
 
 Now lets configure our ```.profile/.bash_profile``` file.  Good news, for my Google Could and Ubuntu 20.04 installation the file was already configured to call ```.bashrc```.  If not, just create the file and paste the following into it.  You should create it in your $HOME directory:
+
+To open/create the file
+
+```nano ~/.profile```
+
 ```
 # ~/.profile: executed by Bourne-compatible login shells.
 
@@ -206,4 +201,92 @@ fi
 
 mesg n 2> /dev/null || true
 ```
+
+To save the file:
+```
+CTRL+o and ENTER
+CTRL+x
+```
+
+***
+#### We are going to use the binaries and as such, we do not need ‘go’ for the godownloader method of downloading and installing them.  Nor do we need to build from source.
+
+#### Note that `go` may be needed for future upgrades so I am providing it here as an **optional** step:
+
+Install Go
+
+Download the latest version of go for you installation.
+
+https://golang.org/dl/
+```
+cd ~/
+sudo wget https://golang.org/dl/go1.15.8.linux-amd64.tar.gz
+```
+
+Extract it into /usr/local, creating a Go tree in /usr/local/go.
+```
+sudo tar -C /usr/local -xzf go1.15.8.linux-amd64.tar.gz
+rm go1.15.8.linux-amd64.tar.gz
+```
+
+### Now for what we came here for!
+
+##### Install the Akash Binaries 
+
+INSTALL TO. ‘~/bin/’ WITH:
+
+Download the binaries
+
+```wget https://github.com/ovrclk/akash/releases/download/v0.10.0/akash_0.10.0_linux_amd64.zip```
+
+Install:
+
+```
+cd ~/
+
+mkdir bin 
+
+unzip akash_0.10.0.zip  
+
+mv ~/akash_0.10.0_linux_amd64/akash* ~/bin  
+
+rm akash_0.10.0_linux_amd64 –r -f  
+
+rm akash_0.10.0*.zip  
+```
+
+Configure some extra client settings:
+
+```
+cd ~/
+
+akashctl config chain-id akashnet-1 
+akashctl config output json
+akashctl config indent true
+akashctl config trust-node true
+```
+
+The above commands will customize the akashctl utility with configuration saved under $HOME/.akashctl/config/config.toml
+
+### Now you have the option to install a Sentry or Validator node:
+
+***
+### SENTRY NODE INSTALL - VALIDATOR INSTALLATION IF AFTER THIS SECTION
+
+#### Initialize the blockchain:
+
+```cd ~/
+
+akashd init <GIVE_YOUR_SENTRY_A_NAME> --chain-id akashnet-1
+```
+
+The above command will create the necessary configurations under ~/.akashd with the below structure:
+├── config
+│ ├── app.toml
+│ ├── config.toml
+│ ├── genesis.json
+│ ├── node_key.json
+│ └── priv_validator_key.json
+└── data
+└── priv_validator_state.json
 
