@@ -5,8 +5,19 @@ Install your Sentry/Validator on an enterprise class server.  I am using Google 
 
 This tells the node whether to gossip via "peer-exchange reactor" your validator's node address:
 
-For a Validator: ```pex = false```     # This will keep your validator private  
-For a Sentry: ```pex = true```   # We want to share these to make the network resilient and connections available   
+For a Validator:  
+
+     ```pex = false```                # This will keep your validator private  
+     ```max_open_connections = 3```   # These are for you Sentries only  
+
+For a Sentry:     
+
+     ```pex = true```                 # We want to share these to make the network resilient and connections available  
+     ```max_open_connections = 20```   # These connections are for other nodes and 3rd parties such as Exchanges and Wallet providers
+
+For Both:  
+
+     ```private_peer_ids = "<YOUR SENTRY/VALIDATOR TENDERMINT NODE-ID>"
 
 
 ***
