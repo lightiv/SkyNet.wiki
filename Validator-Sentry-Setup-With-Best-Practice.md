@@ -23,6 +23,7 @@ For Both:
      ```unconditional_peer_ids = "<YOUR_VALIDATORS_AND_SENTRIES>"```  # NOTE: These are the **Tendermint IDs only and not IP address:port** and you always accept connections  
      ```prometheus = true```     # Allow monitoring metrics via Prometheus
      ```prometheus_listen_addr = ":26660"```     # Uncomment this to set the listening port for prometheus
+     ```max_open_connections = 20```   # These are for public connections
 
 
 ***
@@ -63,7 +64,7 @@ Inbound:
 
 Note that ```.profile/.bash_profile``` should be called when you logon to a Linux session.  ```.bashrc``` will be called from ```.profile/.bash_profile```  This include when your start Akash as a service.
 
-### Insert the following lines at the bottom of your ```.bashrc``` file:
+Insert the following lines at the bottom of your ```.bashrc``` file:
 
 To open/create the file:  
 
@@ -85,7 +86,7 @@ CTRL+o and ENTER
 CTRL+x
 ```
 
-### The following is optional but will give your a colorful terminal window.  Note for my Google Cloud instance, this was already there so just add the above two lines to the bottom of the ```.bashrc``` file:  
+The following is optional but will give your a colorful terminal window.  Note for my Google Cloud instance, this was already there so just add the above two lines to the bottom of the ```.bashrc``` file:  
 
 ```
 # ~/.bashrc: executed by bash(1) for non-login shells.
