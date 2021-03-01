@@ -14,10 +14,15 @@ For a Sentry:
 
      ```pex = true```                 # We want to share these to make the network resilient and connections available  
      ```max_open_connections = 20```   # These connections are for other nodes and 3rd parties such as Exchanges and Wallet providers
+     ```private_peer_ids = <TENDERMINT_NODE_ID_OF_YOUR_VALIDATOR>``` Prevents your Validator node address from being gossiped by the Sentry
+     ```laddr = "tcp://0.0.0.0:26667"```  #Note we have to change the default 26657 to 26667 for NGINX rate control (DDoS protection) config coming later. 
+     ```persistent_peers = <PEERS_PROVIDED_BY_AKASH_AND_YOUR_VALIDATORS_AND_SENTRIES>``` # You will open connections to the servers in this list
 
 For Both:  
 
-     ```private_peer_ids = "<YOUR SENTRY/VALIDATOR TENDERMINT NODE-ID>"
+     ```unconditional_peer_ids = "<YOUR_VALIDATORS_AND_SENTRIES>"```  # NOTE: These are the **Tendermint IDs only and not IP address:port** and you always accept connections  
+     ```prometheus = true```     # Allow monitoring metrics via Prometheus
+     ```prometheus_listen_addr = ":26660"```     # Uncomment this to set the listening port for prometheus
 
 
 ***
@@ -280,13 +285,14 @@ The above commands will customize the akashctl utility with configuration saved 
 akashd init <GIVE_YOUR_SENTRY_A_NAME> --chain-id akashnet-1
 ```
 
-The above command will create the necessary configurations under ~/.akashd with the below structure:
-├── config
-│ ├── app.toml
-│ ├── config.toml
-│ ├── genesis.json
-│ ├── node_key.json
-│ └── priv_validator_key.json
-└── data
-└── priv_validator_state.json
+The above command will create the necessary configurations under ~/.akashd with the below structure:  
+
+├── config  
+│ ├── app.toml  
+│ ├── config.toml  
+│ ├── genesis.json  
+│ ├── node_key.json  
+│ └── priv_validator_key.json  
+└── data  
+└── priv_validator_state.json  
 
