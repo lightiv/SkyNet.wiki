@@ -78,9 +78,9 @@ rm akash_0.10.0_linux_amd64 –r -f
 rm akash_0.10.0*.zip  
 ```
 
-### Next we are going to configure our ~/.bash_profile and ~/.bashrc files.
+### Next we are going to configure our ```.profile``` or ```~/.bash_profile``` and ```~/.bashrc``` files.
 
-Note that ```.bash_profile``` should be called when you logon to a Linux session.  We will call ```.bashrc``` from ```.bash_profile```  This include when your start Akash as a service.
+Note that ```.profile/.bash_profile``` should be called when you logon to a Linux session.  ```.bashrc``` will be called from ```.profile/.bash_profile```  This include when your start Akash as a service.
 
 ### Insert the following lines at the bottom of your ```.bashrc``` file:
 
@@ -90,7 +90,7 @@ ulimit -n 65530
 export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin:~/bin:/home/lightiv/.local/bin"
 ```
 
-### The following is optional but will give your a colorful terminal window.  Note for my Google Cloud instance this was already there so just add the above two lines to the bottom of the ```.bashrc``` file:  
+### The following is optional but will give your a colorful terminal window.  Note for my Google Cloud instance, this was already there so just add the above two lines to the bottom of the ```.bashrc``` file:  
 
 ```
 # ~/.bashrc: executed by bash(1) for non-login shells.
@@ -193,4 +193,17 @@ fi
 #    . /etc/bash_completion
 #fi
 ```  
+
+Now lets configure our ```.profile/.bash_profile``` file.  Good news, for my Google Could and Ubuntu 20.04 installation the file was already configured to call ```.bashrc```.  If not, just create the file and paste the following into it.  You should create it in your $HOME directory:
+```
+# ~/.profile: executed by Bourne-compatible login shells.
+
+if [ "$BASH" ]; then
+  if [ -f ~/.bashrc ]; then
+    . ~/.bashrc
+  fi
+fi
+
+mesg n 2> /dev/null || true
+```
 
