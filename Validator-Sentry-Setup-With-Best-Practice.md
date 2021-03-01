@@ -1,38 +1,8 @@
-### Note: 
-Install your Sentry/Validator on an enterprise class server.  I am using Google Cloud for my Validator and one of my 3 Sentries.
-
-### Config.toml notes:
-
-This tells the node whether to gossip via "peer-exchange reactor" your validator's node address:
-
-For a Validator:  
-
-     ```pex = false```                # This will keep your validator private  
-     ```max_open_connections = 3```   # These are for you Sentries only  
-
-For a Sentry:     
-
-     ```pex = true```                 # We want to share these to make the network resilient and connections available  
-     ```max_open_connections = 20```   # These connections are for other nodes and 3rd parties such as Exchanges and Wallet providers
-     ```private_peer_ids = <TENDERMINT_NODE_ID_OF_YOUR_VALIDATOR>``` Prevents your Validator node address from being gossiped by the Sentry
-     ```laddr = "tcp://0.0.0.0:26667"```  #Note we have to change the default 26657 to 26667 for NGINX rate control (DDoS protection) config coming later. 
-     ```persistent_peers = <PEERS_PROVIDED_BY_AKASH_AND_YOUR_VALIDATORS_AND_SENTRIES>``` # You will open connections to the servers in this list
-
-For Both:  
-
-     ```unconditional_peer_ids = "<YOUR_VALIDATORS_AND_SENTRIES>"```  # NOTE: These are the **Tendermint IDs only and not IP address:port** and you always accept connections  
-     ```prometheus = true```     # Allow monitoring metrics via Prometheus
-     ```prometheus_listen_addr = ":26660"```     # Uncomment this to set the listening port for prometheus
-     ```max_open_connections = 20```   # These are for public connections
-
-
-***
-
 We have harden our Linux installation and now we can begin with our installation
 
 ### CAUTION:
 
-Not ensuring the following caused my validator and sentry to fail during mainnet 1.  This was generally and unknown issue at the time but I was the unlucky one to run into it.  Thanks to "Simo | AC" the issue was correctly identified.  I recommend Intel Cascade Lake (2019) generation of processor or newer.  
+Not ensuring the following caused my validator and sentry to fail during mainnet 1.  This was generally an unknown issue at the time but I was the unlucky one to run into it.  Thanks to "Simo | AC" the issue was correctly identified.  I recommend Intel Cascade Lake (2019) generation of processor or newer.  
 
 I am using Google Cloud N2 Compute Instance.
 
@@ -274,7 +244,37 @@ akashctl config trust-node true
 
 The above commands will customize the akashctl utility with configuration saved under $HOME/.akashctl/config/config.toml
 
-### Now you have the option to install a Sentry or Validator node:
+***
+
+#### Now you have the option to install a Sentry or Validator node.  Review the following important note regarding the ```config.toml``` configuration and edit it appropriately based on which you are installing.  One portion is for both Validator and Sentry:
+
+### Note: 
+Install your Sentry/Validator on an enterprise class server.  I am using Google Cloud for my Validator and one of my 3 Sentries.
+
+### Config.toml notes:
+
+This tells the node whether to gossip via "peer-exchange reactor" your validator's node address:
+
+For a Validator:  
+
+     ```pex = false```                # This will keep your validator private  
+     ```max_open_connections = 3```   # These are for you Sentries only  
+
+For a Sentry:     
+
+     ```pex = true```                 # We want to share these to make the network resilient and connections available  
+     ```max_open_connections = 20```   # These connections are for other nodes and 3rd parties such as Exchanges and Wallet providers
+     ```private_peer_ids = <TENDERMINT_NODE_ID_OF_YOUR_VALIDATOR>``` Prevents your Validator node address from being gossiped by the Sentry
+     ```laddr = "tcp://0.0.0.0:26667"```  #Note we have to change the default 26657 to 26667 for NGINX rate control (DDoS protection) config coming later. 
+     ```persistent_peers = <PEERS_PROVIDED_BY_AKASH_AND_YOUR_VALIDATORS_AND_SENTRIES>``` # You will open connections to the servers in this list
+
+For Both:  
+
+     ```unconditional_peer_ids = "<YOUR_VALIDATORS_AND_SENTRIES>"```  # NOTE: These are the **Tendermint IDs only and not IP address:port** and you always accept connections  
+     ```prometheus = true```     # Allow monitoring metrics via Prometheus
+     ```prometheus_listen_addr = ":26660"```     # Uncomment this to set the listening port for prometheus
+     ```max_open_connections = 20```   # These are for public connections
+
 
 ***
 ### SENTRY NODE INSTALL - VALIDATOR INSTALLATION IF AFTER THIS SECTION
