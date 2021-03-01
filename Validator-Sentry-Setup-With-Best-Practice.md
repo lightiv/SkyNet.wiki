@@ -220,11 +220,9 @@ Install:
 ```
 cd ~/
 
-mkdir bin 
-
 unzip akash_0.10.0.zip  
 
-mv ~/akash_0.10.0_linux_amd64/akash* ~/bin  
+mv ~/akash_0.10.0_linux_amd64/akash* /usr/bin  
 
 rm akash_0.10.0_linux_amd64 –r -f  
 
@@ -275,6 +273,12 @@ For Both:
      ```prometheus_listen_addr = ":26660"```     # Uncomment this to set the listening port for prometheus
      ```max_open_connections = 20```   # These are for public connections
 
+
+### app.toml notes:
+
+To prevent spam transactions edit the following entry:
+
+```minimum-gas-prices = "0.025uakt"```
 
 ***
 ### SENTRY NODE INSTALL - VALIDATOR INSTALLATION IF AFTER THIS SECTION
@@ -483,3 +487,48 @@ akashctl tx staking edit-validator --identity=<KEYBASE_ID> --details "<YOUR_PERS
 ```
 
 If you want an image for your validator, create an account at https://keybase.io and add a profile picture.  Then add it to the above command ```'--identity='```.  It will take a littlb bit of time to show in the explorer.
+
+***
+
+### Start Your Node
+
+Our preferred method is to use a service to start the node
+
+Fetch akashd location path and use it for 'WorkingDirectory' & 'ExecStart' in the next step
+
+```which akashd```
+
+The above command will output the following:
+
+```/usr/bin/akashd```
+
+Make akashd a system service
+
+```sudo nano /lib/systemd/system/akashd.service```
+
+Paste the following into the above akashd.service files:  
+
+```
+[Unit]
+Description=Akash Daemon
+After=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+Restart=always
+User=lightiv
+TimeoutStopSec=90s
+LimitNOFILE= 65530
+WorkingDirectory=/usr/bin
+ExecStart=/usr/bin/akashd start
+
+[Install]
+WantedBy=multi-user.target  
+```
+
+Enable and start the system service using:  
+```
+sudo systemctl enable akashd.service
+sudo systemctl start akashd.service
+```
