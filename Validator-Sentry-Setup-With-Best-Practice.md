@@ -297,3 +297,189 @@ The above command will create the necessary configurations under ~/.akashd with 
 └── data  
 └── priv_validator_state.json  
 
+### Configues NGINX Rate Control for DDoS protection only on our Sentries and not the Validator because the Validator only talks to our Sentries  
+
+Install nginx web server:
+
+```sudo apt-get install nginx```
+
+Backup the original nginx.conf:
+
+```sudo cp /etc/nginx/nginx.conf /etc/nginx/nginx.conf_original```
+
+Open the nginx configuration file:  
+
+```nano /etc/nginx/nginx.conf```
+
+Replace the contents of /etc/nginx/nginx.conf with the following:  
+
+```
+user www-data;
+worker_processes auto;
+pid /run/nginx.pid;
+include /etc/nginx/modules-enabled/*.conf;
+
+events {
+        worker_connections 768;
+        # multi_accept on;
+}
+
+http {
+
+        # Rate Limiting - Protection from DDoS
+
+        limit_req_zone $binary_remote_addr zone=req_zone:10m rate=5r/s;
+
+        upstream rpc_nodes {
+          least_conn;
+          server 127.0.0.1:26667;
+        }
+
+        map $http_upgrade $connection_upgrade {
+          default upgrade;
+          '' close;
+        }
+
+        server {
+          listen 26657;
+          location / {
+
+            limit_req zone=req_zone burst=20 nodelay;
+
+            proxy_pass http://rpc_nodes;
+            proxy_http_version 1.1;
+            proxy_set_header Upgrade $http_upgrade;
+            proxy_set_header Connection $connection_upgrade;
+            proxy_set_header Host $host:26657;
+          }
+        }
+
+
+        ##
+        # Basic Settings
+        ##
+
+        sendfile on;
+        tcp_nopush on;
+        tcp_nodelay on;
+        keepalive_timeout 65;
+        types_hash_max_size 2048;
+        # server_tokens off;
+
+        # server_names_hash_bucket_size 64;
+        # server_name_in_redirect off;
+
+        include /etc/nginx/mime.types;
+        default_type application/octet-stream;
+
+        ##
+        # SSL Settings
+        ##
+
+        ssl_protocols TLSv1 TLSv1.1 TLSv1.2 TLSv1.3; # Dropping SSLv3, ref: POODLE
+        ssl_prefer_server_ciphers on;
+
+        ##
+        # Logging Settings
+        ##
+
+        access_log /var/log/nginx/access.log;
+        error_log /var/log/nginx/error.log;
+
+        ##
+        # Gzip Settings
+        ##
+
+        gzip on;
+
+        # gzip_vary on;
+        # gzip_proxied any;
+        # gzip_comp_level 6;
+        # gzip_buffers 16 8k;
+        # gzip_http_version 1.1;
+        # gzip_types text/plain text/css application/json application/javascript text/xml application/xml application/xml+rss text/javascript;
+
+        ##
+        # Virtual Host Configs
+        ##
+
+        include /etc/nginx/conf.d/*.conf;
+        include /etc/nginx/sites-enabled/*;
+}
+
+#mail {
+#       # See sample authentication script at:
+#       # http://wiki.nginx.org/ImapAuthenticateWithApachePhpScript
+#
+#       # auth_http localhost/auth.php;
+#       # pop3_capabilities "TOP" "USER";
+#       # imap_capabilities "IMAP4rev1" "UIDPLUS";
+#
+#       server {
+#               listen     localhost:110;
+#               protocol   pop3;
+#               proxy      on;
+#       }
+#
+#       server {
+#               listen     localhost:143;
+#               protocol   imap;
+#               proxy      on;
+#       }
+#}
+```
+Save the ngnix.conf file:  
+```
+CTRL+o and ENTER
+CTRL+x
+```  
+
+Confirm there are no errors in the file  
+
+```sudo nginx -t```  
+
+Restart nginx:  
+
+```sudo systemctl restart ngnix```
+
+This concludes the Sentry configuration.
+
+***
+
+### VALIDATOR NODE INSTALL - SENTRY INSTALLATION IS ABOVE THIS SECTION  
+
+#### Create a key for validating
+
+We are going for most secure so we are using a **Ledger Nano S or X** is fine.
+
+**Note:** When using the Ledger to create your keys and validator, you will run all the commands from your personal PC.  Once created you will copy you priv_validator_key.json to your validator server in the cloud.  **YOU NEVER START THE VALIDATOR ON YOUR PERSONAL PC!!!!** This will keep you from double signing!!!!
+
+Install your Ledger as instructed by the Ledger team to your PC (not via a VM).  Install the Cosmos app to your Ledger device using Ledger Live.  I had to install the Windows version of Akash for the Ledger to be accessible to create the address.  If you are Linux, just install the Ledger there (not in a VM).  Trying to use it connected to an Oracle VirtualBox VM would not work.
+
+**Important:** For the Ledger key there will be no mnemonic or keyring passphrase.  This is all handled on the Ledger. You will need to have the Ledger connected and opened to the Cosmos App to execute transactions from your personal PC.  
+
+Lets create our first key.  Note that I had already created and Akash address with my Ledger and running the following command grabbed it.  
+
+```akashctl keys add <GIVE_YOUR_KEY_A_NAME> --ledger```
+
+### Create our Validator 
+
+The command should look like this but I kept getting an error so I just ran ```akashd tendermint show-validator``` and replaced the ```$(akashd tendermint show-validator)``` with the actual key.  See the 'or' below:
+
+```
+akashctl tx staking create-validator --amount=1000000uakt --pubkey=$(akashd tendermint show-validator) --moniker="<GIVE_YOUR_VALIDATOR_A_NAME>" --chain-id=akashnet-1 --commission-rate="0.10" --commission-max-rate="0.20" --commission-max-change-rate="0.01" --min-self-delegation="1" --fees 5000uakt --ledger --from=<KEY_NAME_YOU_GAVE_ABOVE> --node http://rpc01-skynet.paullovette.com:26657/
+```  
+or  
+```
+akashctl tx staking create-validator --amount=1000000uakt --pubkey=akashvalconspub1<ADDRESS> --moniker="<GIVE_YOUR_VALIDATOR_A_NAME>" --chain-id=akashnet-1 --commission-rate="0.10" --commission-max-rate="0.20" --commission-max-change-rate="0.01" --min-self-delegation="1" --fees 5000uakt --ledger --from=<KEY_NAME_YOU_GAVE_ABOVE> --node http://rpc01-skynet.paullovette.com:26657/
+```
+
+The above should have been successful.  If not, reach out to me on Telegram, [@SkyNet_Validators](https://t.me/SkyNet_Validators) and or on our Akash Discord channel, ```#validators-mainnet```  
+
+### Edit our Validator to personalized it
+
+```
+akashctl tx staking edit-validator --identity=<KEYBASE_ID> --details "<YOUR_PERSONALIZED_MESSAGE>" --security-contact "<EMAIL_ADDRESS" --website "<WEBSITE>" --fees 5000uakt --ledger --indent --moniker <GIVE_YOUR_VALIDATOR_A_NAME> --from <KEY_NAME_YOU_GAVE_ABOVE> --chain-id akashnet-1 --node http://rpc01-skynet.paullovette.com:26657/
+```
+
+If you want an image for your validator, create an account at https://keybase.io and add a profile picture.  Then add it to the above command ```'--identity='```.  It will take a littlb bit of time to show in the explorer.
