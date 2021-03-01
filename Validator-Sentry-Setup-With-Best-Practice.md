@@ -29,3 +29,10 @@ Should have ```rdseed``` cpu instruction set listed
 
 ***
 
+### Firewall Ports:
+
+Outbound to Any
+Inbound:
+     SSH (22 or custom port) from your personal IP only
+     P2P (26656) from Anywhere
+     RPC (26657) from Anywhere
