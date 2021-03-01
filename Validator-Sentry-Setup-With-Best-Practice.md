@@ -533,3 +533,9 @@ Enable and start the system service using:
 sudo systemctl enable akashd.service
 sudo systemctl start akashd.service
 ```
+
+***
+
+With the above configuration you can now have a first class.  Configure one validator and point it to your three Sentries.  View our network diagram here:
+
+[SkyNet | Validators Network Diagram](http://skynet.paullovette.com/wp-content/uploads/2021/03/SkyNet-Asgard-Network-Diagram-Redacted-02-26-21.pdf)
