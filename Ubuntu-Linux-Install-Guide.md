@@ -158,12 +158,6 @@ Reboot (You will be kicked off... wait a couple minutes before logging in)
 
 `reboot`
 
-#### Now Linux is setup and hardened. Lets move to the next step which could be any of the following:
+#### Now that Linux is setup and hardened, lets move to the next step.  Configure an enterprise class Akash Validator secured by best practice architecture, Ledger Nano based keys and NGINX Rate Control DDoS protection:  
 
-1. Install a Full Node
-2. Install a Provider Node
-3. Install a Validator 
-4. Install anything that requires the Linux OS
-
-
-
+[GO -> Akash Validator Installation Guide.  Applicable to all Cosmos SDK Sentries/Validators](https://github.com/lightiv/SkyNet/wiki/Ubuntu-Linux-Install-Guide)  
