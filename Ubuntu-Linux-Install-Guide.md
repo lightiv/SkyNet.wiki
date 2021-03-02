@@ -158,6 +158,6 @@ Reboot (You will be kicked off... wait a couple minutes before logging in)
 
 `reboot`
 
-#### Now that Linux is setup and hardened, lets move to the next step.  Configure an enterprise class Akash Validator secured by best practice architecture, Ledger Nano based keys and NGINX Rate Control DDoS protection:  
+#### Now that Linux is setup and hardened, lets move to the next step.  Configure an enterprise class Akash Validator secured by best practice network architecture, Ledger Nano based keys and NGINX Rate Control DDoS protection:  
 
 [GO -> Akash Validator Installation Guide.  Applicable to all Cosmos SDK Sentries/Validators](https://github.com/lightiv/SkyNet/wiki/Ubuntu-Linux-Install-Guide)  
