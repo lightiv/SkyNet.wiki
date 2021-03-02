@@ -7,7 +7,7 @@
 
 ### This guide will enable you to configure an enterprise class Tendermint/Cosmos best practices Sentry/Validator for Akash Network.:  
 
-### It is applicable to and Tendermint/Cosmos SDK based validator
+### It is applicable to any Tendermint/Cosmos SDK based validator
 
 ## Click here to go to the:  
 [1. Go to the Linux setup and hardening page:](https://github.com/lightiv/SkyNet/wiki/Ubuntu-Linux-Install-Guide)  
