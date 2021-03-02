@@ -23,12 +23,19 @@ Outbound:
 
      Any  
 
-Inbound:  
+Inbound (Sentry):  
 
      SSH (22 or custom port) from your personal IP only  
      P2P (26656) from Anywhere  
      RPC (26657) from Anywhere  
 
+Inbound (Validator):  
+
+     SSH (22 or custom port) from your personal IP only  
+     P2P (26656) from Sentry01
+     P2P (26656) from Sentry02
+     P2P (26656) from Sentry03
+     RPC (26657) from <MONITORING_NODE_IP>
 ***
 
 ### Next we are going to configure our ```.profile``` or ```~/.bash_profile``` and ```~/.bashrc``` files.
@@ -220,13 +227,9 @@ Install:
 
 ```
 cd ~/
-
 unzip akash_0.10.0.zip  
-
 mv ~/akash_0.10.0_linux_amd64/akash* /usr/bin  
-
 rm akash_0.10.0_linux_amd64 –r -f  
-
 rm akash_0.10.0*.zip  
 ```
 
@@ -248,6 +251,7 @@ The above commands will customize the akashctl utility with configuration saved 
 #### Now you have the option to install a Sentry or Validator node.  Review the following important note regarding the ```config.toml``` configuration and edit it appropriately based on which you are installing.  One portion is for both Validator and Sentry:
 
 ### Note: 
+
 Install your Sentry/Validator on an enterprise class server.  I am using Google Cloud for my Validator and one of my 3 Sentries.
 
 ### Config.toml notes:
@@ -256,23 +260,23 @@ This tells the node whether to gossip via "peer-exchange reactor" your validator
 
 For a Validator:  
 
-     ```pex = false```                # This will keep your validator private  
-     ```max_open_connections = 3```   # These are for you Sentries only  
+        pex = false                   # This will keep your validator private  
+        max_open_connections = 3      # These are for you Sentries only  
 
 For a Sentry:     
 
-     ```pex = true```                 # We want to share these to make the network resilient and connections available  
-     ```max_open_connections = 20```   # These connections are for other nodes and 3rd parties such as Exchanges and Wallet providers
-     ```private_peer_ids = <TENDERMINT_NODE_ID_OF_YOUR_VALIDATOR>``` Prevents your Validator node address from being gossiped by the Sentry
-     ```laddr = "tcp://0.0.0.0:26667"```  #Note we have to change the default 26657 to 26667 for NGINX rate control (DDoS protection) config coming later. 
-     ```persistent_peers = <PEERS_PROVIDED_BY_AKASH_AND_YOUR_VALIDATORS_AND_SENTRIES>``` # You will open connections to the servers in this list
+        pex = true                     # We want to share these to make the network resilient and connections available  
+        max_open_connections = 20      # These connections are for other nodes and 3rd parties such as Exchanges and Wallet providers
+        private_peer_ids = <TENDERMINT_NODE_ID_OF_YOUR_VALIDATOR>  # Prevents your Validator node address from being gossiped by the Sentry
+        laddr = "tcp://0.0.0.0:26667"  #Note we have to change the default 26657 to 26667 for NGINX rate control (DDoS protection) config coming later. 
+        persistent_peers = <PEERS_PROVIDED_BY_AKASH_AND_YOUR_VALIDATORS_AND_SENTRIES> # You will open connections to the servers in this list
 
 For Both:  
 
-     ```unconditional_peer_ids = "<YOUR_VALIDATORS_AND_SENTRIES>"```  # NOTE: These are the **Tendermint IDs only and not IP address:port** and you always accept connections  
-     ```prometheus = true```     # Allow monitoring metrics via Prometheus
-     ```prometheus_listen_addr = ":26660"```     # Uncomment this to set the listening port for prometheus
-     ```max_open_connections = 20```   # These are for public connections
+        unconditional_peer_ids = "<YOUR_VALIDATORS_AND_SENTRIES>"  # NOTE: These are the **Tendermint Node IDs and not IP address** - Always accept connections  
+        prometheus = true                  # Allow monitoring metrics via Prometheus
+        prometheus_listen_addr = ":26660"  # Uncomment this to set the listening port for prometheus
+        max_open_connections = 20          # These are for public connections
 
 
 ### app.toml notes:
@@ -286,8 +290,8 @@ To prevent spam transactions edit the following entry:
 
 #### Initialize the blockchain:
 
-```cd ~/
-
+```
+cd ~/
 akashd init <GIVE_YOUR_SENTRY_A_NAME> --chain-id akashnet-1
 ```
 
@@ -536,6 +540,6 @@ sudo systemctl start akashd.service
 
 ***
 
-With the above configuration you can now have a first class.  Configure one validator and point it to your three Sentries.  View our network diagram here:
+With the above configuration you now have a first class validator setup that adheres to validator best practices, Ledger Nano secured keys, and NGINIX Rate Control DDoS protection.  Here is SkyNet | Validators network diagram here:
 
 [SkyNet | Validators Network Diagram](http://skynet.paullovette.com/wp-content/uploads/2021/03/SkyNet-Asgard-Network-Diagram-Redacted-02-26-21.pdf)
