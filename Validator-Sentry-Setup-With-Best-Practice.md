@@ -53,9 +53,9 @@ ulimit -n 65530
 
 # The following ```go``` statements are option for the optional ```golang``` install below
 export GOROOT=/usr/local/go
-export GOPATH=/home/lightiv/go
+export GOPATH=/home/<LOGON_USER_NAME>/go
 export GOBIN=$GOPATH/bin
-export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/usr/local/go/bin:~/go/bin:/sbin:/bin:/snap/bin:~/bin:/home/lightiv/.local/bin:$GOROOT/bin:$GOPATH/bin:$GOBIN:$PATH"
+export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/usr/local/go/bin:~/go/bin:/sbin:/bin:/snap/bin:~/bin:/home/<LOGON_USER_NAME>/.local/bin:$GOROOT/bin:$GOPATH/bin:$GOBIN:$PATH"
 ```
 
 To save the file:
@@ -522,7 +522,7 @@ StartLimitIntervalSec=0
 [Service]
 Type=simple
 Restart=always
-User=lightiv
+User=<LOGON_USER_NAME>
 TimeoutStopSec=90s
 LimitNOFILE= 65530
 WorkingDirectory=/usr/bin
