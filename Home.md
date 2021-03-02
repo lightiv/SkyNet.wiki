@@ -1,4 +1,4 @@
-
+![SkyNet | Validators](http://skynet.paullovette.com/wp-content/uploads/2021/03/SkyNet-Full-Logo-1500x500-Twitter-Cover.png)
 # Welcome to the SkyNet wiki!
 
 ### This repository is for all things Akash and to document my contributions to the project. 
