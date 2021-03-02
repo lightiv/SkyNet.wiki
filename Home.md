@@ -5,9 +5,9 @@
 
 #### You can help out SkyNet by delegating to us.  
 
-Please use this referral link: (<a href="https://app.akash.network/signup?ref=axgb4cj28n581e5" target="_blank">SkyNet Referral Link</a>) to create your Akash account and say thank you for my efforts.  
+### This guide will enable you to configure an enterprise class Tendermint/Cosmos best practices Sentry/Validator for Akash Network.:  
 
-Configure a Tendermint/Cosmos best practices Sentry/Validator:
+### It is applicable to and Tendermint/Cosmos SDK based validator
 
 ## Click here to go to the:  
 [1. Go to the Linux setup and hardening page:](https://github.com/lightiv/SkyNet/wiki/Ubuntu-Linux-Install-Guide)  
