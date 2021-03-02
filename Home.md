@@ -8,7 +8,7 @@ Please use this referral link: (<a href="https://app.akash.network/signup?ref=ax
 
 Configure a Tendermint/Cosmos best practices Sentry/Validator:
 
-## Click here to go to the [Akash Validator Installation Guide. Applicable to all Cosmos SDK Sentries/Validators](https://github.com/lightiv/SkyNet/wiki/Ubuntu-Linux-Install-Guide)
+## Click here to go to the [Akash Validator Installation Guide.  Applicable to all Cosmos SDK Sentries/Validators](https://github.com/lightiv/SkyNet/wiki/Ubuntu-Linux-Install-Guide)
 
 ***
 
