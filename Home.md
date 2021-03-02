@@ -10,7 +10,7 @@
 ### It is applicable to any Tendermint/Cosmos SDK based validator
 
 ## Click here to go to the:  
-[1. Go to the Linux setup and hardening page:](https://github.com/lightiv/SkyNet/wiki/Ubuntu-Linux-Install-Guide)  
+[1. Go to the Linux setup and hardening page](https://github.com/lightiv/SkyNet/wiki/Ubuntu-Linux-Install-Guide)  
 [2. Akash Validator Installation Guide.  Applicable to all Cosmos SDK Sentries/Validators](https://github.com/lightiv/SkyNet/wiki/Ubuntu-Linux-Install-Guide)  
 
 ***
