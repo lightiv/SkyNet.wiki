@@ -207,9 +207,9 @@ cd ~/
 sudo wget https://golang.org/dl/go1.15.8.linux-amd64.tar.gz
 ```
 
-Extract it into /usr/local, creating a Go tree in /usr/local/go.
+Extract it into ~/, creating a Go tree in /usr/local/go.
 ```
-sudo tar -C /usr/local -xzf go1.15.8.linux-amd64.tar.gz
+sudo tar -C ~/ -xzf go1.15.8.linux-amd64.tar.gz
 rm go1.15.8.linux-amd64.tar.gz
 ```
 
