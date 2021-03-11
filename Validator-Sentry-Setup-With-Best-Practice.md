@@ -526,7 +526,7 @@ User=<LOGON_USER_NAME>
 TimeoutStopSec=90s
 LimitNOFILE= 65530
 WorkingDirectory=/usr/bin
-ExecStart=/usr/bin/akashd start
+ExecStart=/usr/bin/akash start
 
 [Install]
 WantedBy=multi-user.target  
