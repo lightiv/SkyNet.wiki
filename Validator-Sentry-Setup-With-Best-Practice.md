@@ -52,9 +52,9 @@ To open/create the file:
 ulimit -n 65530
 
 # The following ```go``` statements are option for the optional ```golang``` install below
+export GOPATH=$HOME/go
 export GOROOT=$HOME/go
 export GOBIN=$GOPATH/bin
-export GOPATH=$PATH:$GOBIN
 export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin:~/bin:/home/<LOGON_USER_NAME>/.local/bin:$GOROOT/bin:$GOPATH/bin:$GOBIN:$PATH"
 ```
 
