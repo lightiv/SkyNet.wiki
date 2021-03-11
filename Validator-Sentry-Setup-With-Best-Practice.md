@@ -221,16 +221,16 @@ INSTALL TO. ‘~/bin/’ WITH:
 
 Download the binaries
 
-```wget https://github.com/ovrclk/akash/releases/download/v0.10.0/akash_0.10.0_linux_amd64.zip```
+```wget https://github.com/ovrclk/akash/releases/download/v0.10.2-rc1/akash_0.10.2-rc1_linux_amd64.zip```
 
 Install:
 
 ```
 cd ~/
-unzip akash_0.10.0.zip  
-mv ~/akash_0.10.0_linux_amd64/akash* /usr/bin  
-rm akash_0.10.0_linux_amd64 –r -f  
-rm akash_0.10.0*.zip  
+unzip akash_0.10.2-rc1_linux_amd64.zip  
+mv ~/akash_0.10.2-rc1_linux_amd64/akash* /usr/bin  
+rm akash_0.10.2-rc1_linux_amd64 –r -f  
+rm akash_0.10.2-rc1*.zip  
 ```
 
 Configure some extra client settings:
