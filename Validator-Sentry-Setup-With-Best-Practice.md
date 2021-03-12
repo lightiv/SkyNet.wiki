@@ -318,7 +318,7 @@ Backup the original nginx.conf:
 
 Open the nginx configuration file:  
 
-```nano /etc/nginx/nginx.conf```
+```sudo nano /etc/nginx/nginx.conf```
 
 Replace the contents of /etc/nginx/nginx.conf with the following:  
 
