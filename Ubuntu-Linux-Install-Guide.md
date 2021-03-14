@@ -90,11 +90,11 @@ Set new user's login shell to bash
 
 ### Update Our Linux Installation
 
-`sudo apt update`  
+`sudo apt update`   
 `sudo apt upgrade`  
-`sudo apt install unzip`
-`sudo apt install net-tools`
-`sudo apt install -y build-essential libssl-dev`
+`sudo apt install unzip`  
+`sudo apt install net-tools`  
+`sudo apt install -y build-essential libssl-dev`  
 
 ### Change default ssh port
 
