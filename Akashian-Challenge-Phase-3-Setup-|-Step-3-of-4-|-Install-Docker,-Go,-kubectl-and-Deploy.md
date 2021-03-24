@@ -93,6 +93,10 @@ sudo docker run hello-world
 ```
 This command downloads a test image and runs it in a container. When the container runs, it prints an informational message and exits.
 
+### Add non-root account to the docker group
+
+sudo usermod -aG docker <NON_ROOT_USER>
+
 ### UPGRADE DOCKER ENGINE
 
 To upgrade Docker Engine, first run sudo apt-get update, then follow the [installation instructions](https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository), choosing the new version you want to install.
