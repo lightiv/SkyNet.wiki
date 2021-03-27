@@ -290,10 +290,10 @@ To prevent spam transactions edit the following entry:
 
 ```
 cd ~/
-akashd init <GIVE_YOUR_SENTRY_A_NAME> --chain-id akashnet-1
+akash init <GIVE_YOUR_SENTRY_A_NAME> --chain-id akashnet-1
 ```
 
-The above command will create the necessary configurations under ~/.akashd with the below structure:  
+The above command will create the necessary configurations under ~/.akash with the below structure:  
 
 ├── config  
 │ ├── app.toml  
@@ -471,10 +471,10 @@ Lets create our first key.  Note that I had already created and Akash address wi
 
 ### Create our Validator 
 
-The command should look like this but I kept getting an error so I just ran ```akashd tendermint show-validator``` and replaced the ```$(akashd tendermint show-validator)``` with the actual key.  See the 'or' below:
+The command should look like this but I kept getting an error so I just ran ```akash tendermint show-validator``` and replaced the ```$(akash tendermint show-validator)``` with the actual key.  See the 'or' below:
 
 ```
-akash tx staking create-validator --amount=1000000uakt --pubkey=$(akashd tendermint show-validator) --moniker="<GIVE_YOUR_VALIDATOR_A_NAME>" --chain-id=akashnet-1 --commission-rate="0.10" --commission-max-rate="0.20" --commission-max-change-rate="0.01" --min-self-delegation="1" --fees 5000uakt --ledger --from=<KEY_NAME_YOU_GAVE_ABOVE> --node http://rpc01-skynet.paullovette.com:26657/
+akash tx staking create-validator --amount=1000000uakt --pubkey=$(akash tendermint show-validator) --moniker="<GIVE_YOUR_VALIDATOR_A_NAME>" --chain-id=akashnet-1 --commission-rate="0.10" --commission-max-rate="0.20" --commission-max-change-rate="0.01" --min-self-delegation="1" --fees 5000uakt --ledger --from=<KEY_NAME_YOU_GAVE_ABOVE> --node http://rpc01-skynet.paullovette.com:26657/
 ```  
 or  
 ```
@@ -497,7 +497,7 @@ If you want an image for your validator, create an account at https://keybase.io
 
 Our preferred method is to use a service to start the node
 
-Fetch akashd location path and use it for 'WorkingDirectory' & 'ExecStart' in the next step
+Fetch akash location path and use it for 'WorkingDirectory' & 'ExecStart' in the next step
 
 ```which akash```
 
@@ -505,7 +505,7 @@ The above command will output the following:
 
 ```/usr/bin/akash```
 
-Make akashd a system service
+Make akash a system service
 
 ```sudo nano /lib/systemd/system/akash.service```
 
