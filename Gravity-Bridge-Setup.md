@@ -57,7 +57,7 @@ To open/create the file:
 ```nano ~/.bashrc```
 
 ```
-# Increasing the default open files limit to prevent our node from crash in production
+# Increasing the default open files limit to prevent our node from crash in production.  We also specify the ulimit in our systemctl Althea/Gravity-Bridge daemon.
 
 ulimit -n 65530
 
@@ -71,7 +71,7 @@ CTRL+o and ENTER
 CTRL+x
 ```
 
-The following is optional but will give your a colorful terminal window.  Note for my Google Cloud instance, this was already there so just add the above two lines to the bottom of the ```.bashrc``` file:  
+The following is optional but will give you a colorful terminal window.  Note for my Google Cloud instance, this was already there so just add the above two lines to the bottom of the ```.bashrc``` file:  
 
 ```
 # ~/.bashrc: executed by bash(1) for non-login shells.
@@ -198,3 +198,111 @@ To save the file:
 CTRL+o and ENTER
 CTRL+x
 ```
+## Before we begin
+These include ARM binaries for those of you on ARM platforms. Note that you will need to be running a 64bit ARM machine with a 64 bit operating system to use these binaries. In order to download ARM binaries change the names in the wget links from ‘client’ to ‘client-arm’. Repeat for all binaries. For the althea binary itself use -arm64 rather than amd.
+
+## Download Althea chain and the Gravity tools
+
+```
+cd ~/
+mkdir althea-bin
+cd althea-bin
+
+# the althea chain binary itself
+wget https://github.com/althea-net/althea-chain/releases/download/v0.0.5/althea-0.0.4-16-g6812f87-linux-amd64
+mv althea-0.0.4-16-g6812f87-linux-amd64 althea
+
+# Tools for the gravity bridge from the gravity repo
+wget https://github.com/althea-net/althea-chain/releases/download/v0.0.5/client
+wget https://github.com/althea-net/althea-chain/releases/download/v0.0.5/orchestrator
+wget https://github.com/althea-net/althea-chain/releases/download/v0.0.5/register-delegate-keys
+wget https://github.com/althea-net/althea-chain/releases/download/v0.0.5/relayer
+chmod +x *
+sudo mv * /usr/bin/
+```
+At specific points during the testnet you may be told to 'update your orchestrator' or 'update your althea binary'. In order to do that you can simply repeat the above instructions and then restart the affected software.
+
+## Generate your key (address)
+Be sure to back up the mnemonic/phrase you get! You’ll need it in below.  If for some reason you lose or forget this mnemonic, simple repeat this step to create another.
+
+Note <MONIKER> is just the name of your key here, you can pick anything you like, just remember it later.
+
+You'll be prompted to create a password, I suggest you pick a strong password that you can remember.  You will be typing it a lot.
+
+```
+cd ~/
+althea init <MONIKER> --chain-id althea-testnet1v5
+althea keys add <MONIKER>
+```
+
+## Download and copy the genesis file to the correct location
+```
+wget https://github.com/althea-net/althea-chain/releases/download/v0.0.5/althea-testnet1-v5-genesis.json
+cp althea-testnet1-v5-genesis.json $HOME/.althea/config/genesis.json
+```
+
+## Add persistent peers to the config.toml
+```
+# Change the p2p.persistent_peers field in ~/.althea/config/config.toml to contain the following:
+nano ~/.althea/config/config.toml
+
+persistent_peers = "05ded2f258ab158c5526eb53aa14d122367115a7@testnet1.althea.net:26656"
+```
+
+## Now we are ready to start our Gravity-Bridge full node.  
+We are going to start and stop our node using a systemctl service
+```
+sudo nano /lib/systemd/system/gravity-bridge.service
+
+# Paste the following into the window that opens.  If there is a problem with 'User=$USER' replace it with the current user's username.
+
+[Unit]
+Description=Gravity Bridge Daemon
+After=network-online.target
+StartLimitIntervalSec=0
+[Service]
+Type=simple
+Restart=always
+User=$USER
+TimeoutStopSec=90s
+LimitNOFILE= 65530
+WorkingDirectory=/usr/bin
+ExecStart=/usr/bin/althea start
+[Install]
+WantedBy=multi-user.target
+
+# Save and exit the file
+CTRL+O
+Press the ENTER key
+CTRL+X
+
+# Enable and start the system service using:
+sudo systemctl enable gravity-bridge.service
+sudo systemctl start gravity-bridge.service
+```
+
+### Let your node sync before moving forward
+
+Run the following command and look for "catching_up":false If this says 'true' you are still syncing.
+```
+althea status
+```
+
+## Request some funds be sent to your address
+
+Find your address.  Copy it from above when you created it or type the following:
+```
+althea keys list
+
+# Enter your keyring password and press ENTER
+```
+
+Copy your address from the 'address:' field and paste it into the command below
+```
+# Looks like this: cosmos1xxxxxxxxxxxx.....xxxx
+
+curl -vv -XPOST http://testnet1.althea.net/get_altg/cosmos1xxxxxxxxxxxx.....xxxx
+```
+
+This will provide you 10 ALTG from the faucet storage.
+
