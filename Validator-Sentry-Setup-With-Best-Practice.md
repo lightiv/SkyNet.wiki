@@ -55,6 +55,15 @@ ulimit -n 65530
 export GOPATH=$HOME/go
 export GOROOT=$HOME/go
 export GOBIN=$GOPATH/bin
+
+export chain-id=akashnet-2 
+export output=text
+export indent=true
+export trust-node=true
+
+# The following prevents an error message when using a Leger
+export AKASH_SIGN_MODE=amino-json
+
 export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin:~/bin:/home/<LOGON_USER_NAME>/.local/bin:$GOROOT/bin:$GOPATH/bin:$GOBIN:$PATH"
 ```
 
@@ -234,17 +243,6 @@ rm akash_0.10.2-rc1*.zip
 ```
 
 Configure some extra client settings:
-
-```
-cd ~/
-
-akashctl config chain-id akashnet-1 
-akashctl config output json
-akashctl config indent true
-akashctl config trust-node true
-```
-
-The above commands will customize the akashctl utility with configuration saved under $HOME/.akashctl/config/config.toml
 
 ***
 
@@ -469,18 +467,18 @@ Install your Ledger as instructed by the Ledger team to your PC (not via a VM). 
 
 Lets create our first key.  Note that I had already created and Akash address with my Ledger and running the following command grabbed it.  
 
-```akashctl keys add <GIVE_YOUR_KEY_A_NAME> --ledger```
+```akash keys add <GIVE_YOUR_KEY_A_NAME> --ledger```
 
 ### Create our Validator 
 
 The command should look like this but I kept getting an error so I just ran ```akashd tendermint show-validator``` and replaced the ```$(akashd tendermint show-validator)``` with the actual key.  See the 'or' below:
 
 ```
-akashctl tx staking create-validator --amount=1000000uakt --pubkey=$(akashd tendermint show-validator) --moniker="<GIVE_YOUR_VALIDATOR_A_NAME>" --chain-id=akashnet-1 --commission-rate="0.10" --commission-max-rate="0.20" --commission-max-change-rate="0.01" --min-self-delegation="1" --fees 5000uakt --ledger --from=<KEY_NAME_YOU_GAVE_ABOVE> --node http://rpc01-skynet.paullovette.com:26657/
+akash tx staking create-validator --amount=1000000uakt --pubkey=$(akashd tendermint show-validator) --moniker="<GIVE_YOUR_VALIDATOR_A_NAME>" --chain-id=akashnet-1 --commission-rate="0.10" --commission-max-rate="0.20" --commission-max-change-rate="0.01" --min-self-delegation="1" --fees 5000uakt --ledger --from=<KEY_NAME_YOU_GAVE_ABOVE> --node http://rpc01-skynet.paullovette.com:26657/
 ```  
 or  
 ```
-akashctl tx staking create-validator --amount=1000000uakt --pubkey=akashvalconspub1<ADDRESS> --moniker="<GIVE_YOUR_VALIDATOR_A_NAME>" --chain-id=akashnet-1 --commission-rate="0.10" --commission-max-rate="0.20" --commission-max-change-rate="0.01" --min-self-delegation="1" --fees 5000uakt --ledger --from=<KEY_NAME_YOU_GAVE_ABOVE> --node http://rpc01-skynet.paullovette.com:26657/
+akash tx staking create-validator --amount=1000000uakt --pubkey=akashvalconspub1<ADDRESS> --moniker="<GIVE_YOUR_VALIDATOR_A_NAME>" --chain-id=akashnet-1 --commission-rate="0.10" --commission-max-rate="0.20" --commission-max-change-rate="0.01" --min-self-delegation="1" --fees 5000uakt --ledger --from=<KEY_NAME_YOU_GAVE_ABOVE> --node http://rpc01-skynet.paullovette.com:26657/
 ```
 
 The above should have been successful.  If not, reach out to me on Telegram, [@SkyNet_Validators](https://t.me/SkyNet_Validators) and or on our Akash Discord channel, ```#validators-mainnet```  
@@ -488,7 +486,7 @@ The above should have been successful.  If not, reach out to me on Telegram, [@S
 ### Edit our Validator to personalized it
 
 ```
-akashctl tx staking edit-validator --identity=<KEYBASE_ID> --details "<YOUR_PERSONALIZED_MESSAGE>" --security-contact "<EMAIL_ADDRESS" --website "<WEBSITE>" --fees 5000uakt --ledger --indent --moniker <GIVE_YOUR_VALIDATOR_A_NAME> --from <KEY_NAME_YOU_GAVE_ABOVE> --chain-id akashnet-1 --node http://rpc01-skynet.paullovette.com:26657/
+akash tx staking edit-validator --identity=<KEYBASE_ID> --details "<YOUR_PERSONALIZED_MESSAGE>" --security-contact "<EMAIL_ADDRESS" --website "<WEBSITE>" --fees 5000uakt --ledger --indent --moniker <GIVE_YOUR_VALIDATOR_A_NAME> --from <KEY_NAME_YOU_GAVE_ABOVE> --chain-id akashnet-2 --node http://rpc01-skynet.paullovette.com:26657/
 ```
 
 If you want an image for your validator, create an account at https://keybase.io and add a profile picture.  Then add it to the above command ```'--identity='```.  It will take a littlb bit of time to show in the explorer.
@@ -501,17 +499,17 @@ Our preferred method is to use a service to start the node
 
 Fetch akashd location path and use it for 'WorkingDirectory' & 'ExecStart' in the next step
 
-```which akashd```
+```which akash```
 
 The above command will output the following:
 
-```/usr/bin/akashd```
+```/usr/bin/akash```
 
 Make akashd a system service
 
-```sudo nano /lib/systemd/system/akashd.service```
+```sudo nano /lib/systemd/system/akash.service```
 
-Paste the following into the above akashd.service files:  
+Paste the following into the above akash.service files:  
 
 ```
 [Unit]
@@ -534,8 +532,8 @@ WantedBy=multi-user.target
 
 Enable and start the system service using:  
 ```
-sudo systemctl enable akashd.service
-sudo systemctl start akashd.service
+sudo systemctl enable akash.service
+sudo systemctl start akash.service
 ```
 
 ***
