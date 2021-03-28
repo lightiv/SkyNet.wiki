@@ -510,3 +510,4 @@ sudo systemctl enable orchestratord.service
 sudo systemctl start orchestratord.service
 ```
 
+### Congratulations, you now have the complete Gravity Bridge configured and synced.  (Althea|Geth|Orchestrator)
