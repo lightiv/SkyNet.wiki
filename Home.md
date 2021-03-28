@@ -1,18 +1,22 @@
 ![SkyNet | Validators](http://skynet.paullovette.com/wp-content/uploads/2021/03/SkyNet-Full-Logo-1500x500-Twitter-Cover.png)
 # Welcome to the SkyNet wiki!
 
-### This repository is for all things Akash and to document my contributions to the project. 
+### This repository is for all things Akash & Althea Gravity Bridge and to document my contributions to these projects. 
 
-#### You can help out SkyNet by delegating to us.  
+#### You can help out SkyNet | Validators by delegating to us.  
 
-### This guide will enable you to configure an enterprise class Tendermint/Cosmos best practices Sentry/Validator for Akash Network.:  
+### This guide will enable you to configure an enterprise class Tendermint/Cosmos best practices Sentry/Validator for Akash Network & Althea Gravity Bridge.:  
 
 ### It is applicable to any Tendermint/Cosmos SDK based validator
 
 ## Click here to go to the:  
 [1. Go to the Linux setup and hardening page](https://github.com/lightiv/SkyNet/wiki/Ubuntu-Linux-Install-Guide)  
+
 [2. Akash Validator Installation Guide.  Applicable to all Cosmos SDK Sentries/Validators](https://github.com/lightiv/SkyNet/wiki/Validator-Sentry-Setup-With-Best-Practice)  
 
+or
+
+[3. Gravity Bridge Validator Installation Guide.](https://github.com/lightiv/SkyNet/wiki/Gravity-Bridge-Setup)
 ***
 
 ## Older instructions
