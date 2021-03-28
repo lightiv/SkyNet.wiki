@@ -243,11 +243,13 @@ cp althea-testnet1-v5-genesis.json $HOME/.althea/config/genesis.json
 ```
 
 ## Add persistent peers and enable the API server in the config.toml
+
 ```
 # Change the p2p.persistent_peers field in ~/.althea/config/config.toml to contain the following:
-```
+
 nano ~/.althea/config/config.toml
 ```
+
 ```
 persistent_peers = "05ded2f258ab158c5526eb53aa14d122367115a7@testnet1.althea.net:26656"
 
@@ -259,7 +261,6 @@ persistent_peers = "05ded2f258ab158c5526eb53aa14d122367115a7@testnet1.althea.net
 
 # Enable defines if the API server should be enabled.
 enable = true
-
 ```
 
 Save the file:
@@ -268,14 +269,18 @@ Save the file:
 CTRL+O
 press ENTER
 CTRL+X
+```
 
 ## Now we are ready to start our Gravity-Bridge full node.  
 We are going to start and stop our node using a systemctl service
+
 ```
 sudo nano /lib/systemd/system/gravity-bridge.service
+```
 
-# Paste the following into the window that opens.  If there is a problem with 'User=$USER' replace it with the current user's username.
+Paste the following into the window that opens.  If there is a problem with 'User=$USER' replace it with the current user's username.
 
+```
 [Unit]
 Description=Gravity Bridge Daemon
 After=network-online.target
@@ -315,15 +320,17 @@ Find your address.  Copy it from above when you created it or type the following
 
 ```
 althea keys list
-
-# Enter your keyring password and press ENTER
 ```
 
+Enter your keyring password and press ENTER
+
+```
 Copy your address from the 'address:' field and paste it into the command below
+```
+
+Looks like this: cosmos1xxxxxxxxxxxx.....xxxx
 
 ```
-# Looks like this: cosmos1xxxxxxxxxxxx.....xxxx
-
 curl -vv -XPOST http://testnet1.althea.net/get_altg/cosmos1xxxxxxxxxxxx.....xxxx
 ```
 
@@ -462,7 +469,7 @@ Since you'll be running this a lot I suggest putting the command into a script, 
 sudo nano /lib/systemd/system/orchestratord.service
 ```
 
-# Paste the following into the window that opens.  If there is a problem with 'User=$USER' replace it with the current user's username.
+Paste the following into the window that opens.  If there is a problem with 'User=$USER' replace it with the current user's username.
 
 ```
 [Unit]
