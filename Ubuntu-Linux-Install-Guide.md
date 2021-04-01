@@ -40,7 +40,7 @@ Change this to something identifiable to you
 
 `sudo hostnamectl set-hostname <NEW_HOSTNAME>`
 
-Edit the hosts file to add your new hostname to the 127.0.0.1.  Replace the old hostname with the new ont."
+Edit the hosts file to add your new hostname to the 127.0.0.1.  Replace the old hostname with the new one."
 
 `sudo nano /etc/hosts`
 
