@@ -1,5 +1,5 @@
 -- DISCLAIMER: By using this guide, you assume sole risk and waive any claims of liability against the author.  
--- Note: This guide is for running Akash Validator on a virtual private server (VPS), running Ubuntu 20.04.1 LTS  
+-- Note: This guide is for running a Cosmos Validator on a virtual private server (VPS), running Ubuntu 20.04.1 LTS  
 -- Note: This guide assumes your local machine is a Windows, but most instructions are executed on the remote (VPS) machine.  
 -- Note: anything preceded by "#" is a comment.  
 -- Note: anything all-caps in between "<>" is an instruction; e.g. "<FILENAME>" might be "foo.txt".  
