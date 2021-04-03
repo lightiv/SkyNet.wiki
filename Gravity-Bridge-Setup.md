@@ -248,10 +248,14 @@ cp althea-testnet1-v5-genesis.json $HOME/.althea/config/genesis.json
 # Change the p2p.persistent_peers field in ~/.althea/config/config.toml to contain the following:
 
 nano ~/.althea/config/config.toml
+
+persistent_peers = "05ded2f258ab158c5526eb53aa14d122367115a7@testnet1.althea.net:26656"
 ```
 
 ```
-persistent_peers = "05ded2f258ab158c5526eb53aa14d122367115a7@testnet1.althea.net:26656"
+# Change the api|enable = true field in ~/.althea/config/app.toml to contain the following:
+
+nano ~/.althea/config/app.toml
 
 ###############################################################################
 ###                           API Configuration                             ###
