@@ -377,7 +377,7 @@ You will be prompted for your keyring passphrase.  Enter it and your should get 
 cosmosvaloper1xxxxxxxxxxxx.....xxxx
 ```
 
-If you did not get your validator address above your have not created a validator.  If you did get an address go to the next step to see if you are signing blocks:
+If you did not get your validator address above you have not created a validator.  If you did get an address go to the next step to see if you are signing blocks:
 
 Now that we have our validator address we can see if we are validating.
 
