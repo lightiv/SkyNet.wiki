@@ -360,7 +360,7 @@ althea tx staking create-validator \
 If you have problems with above failing after a couple of tries, add the following to the command:
 
 ```
---fees 5000uakt
+--fees 5000ualtg
 ```
 
 ## Confirm that you are validating
