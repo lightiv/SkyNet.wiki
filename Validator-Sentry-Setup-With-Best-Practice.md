@@ -52,8 +52,8 @@ To open/create the file:
 ulimit -n 65530
 
 # The following ```go``` statements are option for the optional ```golang``` install below
-export GOPATH=$HOME/go
-export GOROOT=$HOME/go
+export GOPATH=/usr/local/go
+export GOROOT=/usr/go
 export GOBIN=$GOPATH/bin
 
 export chain-id=akashnet-2 
