@@ -53,7 +53,7 @@ ulimit -n 65530
 
 # The following ```go``` statements are option for the optional ```golang``` install below
 export GOPATH=/usr/local/go
-export GOROOT=/usr/go
+export GOROOT=/usr/local/go
 export GOBIN=$GOPATH/bin
 
 export chain-id=akashnet-2 
