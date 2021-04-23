@@ -64,7 +64,7 @@ export trust-node=true
 # The following prevents an error message when using a Leger
 export AKASH_SIGN_MODE=amino-json
 
-export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin:~/bin:/home/<LOGON_USER_NAME>/.local/bin:$GOROOT/bin:$GOPATH/bin:$GOBIN:$PATH"
+export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin:~/bin:/home/<LOGON_USER_NAME>/.local/bin:/usr/local/go/:$GOROOT/bin:$GOPATH/bin:$GOBIN:$PATH"
 ```
 
 To save the file:
