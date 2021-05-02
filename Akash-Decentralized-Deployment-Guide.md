@@ -107,7 +107,7 @@ akash tx deployment close --dseq $AKASH_DSEQ \
  --from $AKASH_KEY_NAME \
  --owner $AKASH_ACCOUNT_ADDRESS  \
  --chain-id $AKASH_CHAIN_ID \
- --node http://akt-rpc01.paullovette.com:32048 -y
+ --node $AKASH_NODE -y
 ```
 ## View the Deployment:  
 ```  
