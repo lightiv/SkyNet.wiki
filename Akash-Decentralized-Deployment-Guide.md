@@ -154,7 +154,91 @@ akash query market lease list --owner $AKASH_ACCOUNT_ADDRESS --node $AKASH_NODE 
 ```
 
 ## Upload the Manifest:  
+
+The manifest tells the Provider how to configure you deployment
+
 ```  
 akash provider send-manifest deploy.yml --node $AKASH_NODE --dseq $AKASH_DSEQ --provider $AKASH_PROVIDER --home ~/.akash --from $AKASH_KEY_NAME
 ```  
-there will be no output
+there will be no output  
+
+## Retrieve the access details to your deployment by running the below:  
+
+Please know that besides port 80, all ports will receive as random port number
+``` 
+akash provider lease-status --node $AKASH_NODE --home ~/.akash --dseq $AKASH_DSEQ --from $AKASH_KEY_NAME --provider $AKASH_PROVIDER  
+```  
+
+{  
+.."services": {  
+...."web": {  
+......"name": "web",  
+......"available": 0,  
+......"total": 1,  
+......"uris": [  
+........"mrfnspesm5br1ev06gnire5574.ingress.ams1p0.mainnet.akashian.io"  
+......],  
+......"observed_generation": 1,  
+......"replicas": 1,  
+......"updated_replicas": 1,  
+......"ready_replicas": 0,  
+......"available_replicas": 0  
+....}  
+..},  
+  
+The '...' are just place holders.
+
+
+***
+
+
+The next two commands are import because they allow you to see how provisioning of you deployment is progressing.  The first shows you the provider's system events related to the provisioning of you manifies.
+
+## View Lease Events:
+```  
+akash provider lease-events  --dseq $AKASH_DSEQ  \
+  --gseq $AKASH_GSEQ   --oseq $AKASH_OSEQ   \
+  --provider $AKASH_PROVIDER --from $AKASH_KEY_NAME  \
+  --node $AKASH_NODE  
+```  
+If the above does not return any out put it means the lease is closed.
+
+The next command show the console output of you deployed application.  If you deploy an Akash node your will see the familiar output of blocks being created.
+
+## View Logs:
+
+akash provider lease-logs  --dseq $AKASH_DSEQ   --gseq $AKASH_GSEQ   --oseq $AKASH_OSEQ   --provider $AKASH_PROVIDER --from $AKASH_KEY_NAME  --node $AKASH_NODE
+
+To view the status of a particular service defined in your deploy.yml files you run the following command
+
+## View Provider Service Status:
+``` 
+akash provider service-status --dseq 470185 \
+  --provider akash1f6gmtjpx4r8qda9nxjwq26fp5mcjyqmaq5m6j7 \
+  --service wordpress --from $AKASH_KEY_NAME --node $AKASH_NODE  
+```  
+
+## Updating Deployments
+
+Change the deployment.yaml and then ```akash tx deployment update...``` (See "Deploy Request for Providers" above but change create to update) and then ```akash provider send-manifest...``` (See "Upload the Manifest above)"  
+
+
+***
+
+## View and Update Escrow Balance
+
+The escrow is how you pay for your deployments.  To view the escrow balance of a particular deployment do the following:  
+
+## View Deployment Escrow Balance:  
+  
+```  
+akash query deployment get --dseq $AKASH_DSEQ --owner $AKASH_ACCOUNT_ADDRESS -o text --node $AKASH_NODE  
+```  
+
+To add more funds to your deployment's escrow do the following:
+
+## Deposit to Escrow Balance:
+
+```  
+akash tx deployment deposit 5000000uakt --owner $AKASH_ACCOUNT_ADDRESS  --dseq $AKASH_DSEQ  --from  $AKASH_KEY_NAME  --fees 5000uakt --chain-id akashnet-2 --node $AKASH_NODE  
+```  
