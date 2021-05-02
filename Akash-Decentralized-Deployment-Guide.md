@@ -75,7 +75,9 @@ To create a deployment, a certificate must first be created. To do this, run:
 **:warning:** certificate needs to be created only once per account and can be used across all deployments.
 
 ```  
-akash tx cert create client --chain-id $AKASH_CHAIN_ID --keyring-backend $AKASH_KEYRING_BACKEND --from $AKASH_KEY_NAME --node $AKASH_NODE --fees 5000uakt
+akash tx cert create client --chain-id $AKASH_CHAIN_ID \  
+  --keyring-backend $AKASH_KEYRING_BACKEND --from $AKASH_KEY_NAME \  
+  --node $AKASH_NODE --fees 5000uakt  
 ```  
 
 NOTE: You only create this once.  It is stored on your local PC in the ~/.akash/<$AKASH_ACCOUNT_ADDRESS>.pem.  Copy this certificate to any machine you will deploy from.
@@ -85,7 +87,8 @@ NOTE: You only create this once.  It is stored on your local PC in the ~/.akash/
 
 ## Deploy Request for Providers to bid to Host Application
 ```  
-akash tx deployment create deploy.yml --from $AKASH_KEY_NAME --node $AKASH_NODE --chain-id $AKASH_CHAIN_ID --fees 5000uakt -y
+akash tx deployment create deploy.yml --from $AKASH_KEY_NAME \  
+--node $AKASH_NODE --chain-id $AKASH_CHAIN_ID --fees 5000uakt -y
 ```  
 
 The above will create the actual deployment request on the Akash DeCloud.  With the resulting output you need to capture the DSEQ, OSEQ and GSEQ.  Add them to the following variables:
@@ -112,7 +115,8 @@ akash query deployment get -o text --owner $AKASH_ACCOUNT_ADDRESS --node $AKASH_
 ```  
 ## Verify order Creation:  
 ```  
-akash query market order get -o text --node $AKASH_NODE --owner $AKASH_ACCOUNT_ADDRESS --dseq $AKASH_DSEQ --oseq $AKASH_OSEQ --gseq $AKASH_GSEQ 
+akash query market order get -o text --node $AKASH_NODE --owner $AKASH_ACCOUNT_ADDRESS \  
+  --dseq $AKASH_DSEQ --oseq $AKASH_OSEQ --gseq $AKASH_GSEQ 
 ```  
 
 ## View Bids:  
@@ -158,7 +162,8 @@ akash query market lease list --owner $AKASH_ACCOUNT_ADDRESS --node $AKASH_NODE 
 The manifest tells the Provider how to configure you deployment
 
 ```  
-akash provider send-manifest deploy.yml --node $AKASH_NODE --dseq $AKASH_DSEQ --provider $AKASH_PROVIDER --home ~/.akash --from $AKASH_KEY_NAME
+akash provider send-manifest deploy.yml --node $AKASH_NODE --dseq $AKASH_DSEQ \  
+  --provider $AKASH_PROVIDER --home ~/.akash --from $AKASH_KEY_NAME
 ```  
 there will be no output  
 
@@ -166,7 +171,8 @@ there will be no output
 
 Please know that besides port 80, all ports will receive as random port number
 ``` 
-akash provider lease-status --node $AKASH_NODE --home ~/.akash --dseq $AKASH_DSEQ --from $AKASH_KEY_NAME --provider $AKASH_PROVIDER  
+akash provider lease-status --node $AKASH_NODE --home ~/.akash --dseq $AKASH_DSEQ \  
+  --from $AKASH_KEY_NAME --provider $AKASH_PROVIDER  
 ```  
 
 {  
@@ -207,7 +213,8 @@ The next command show the console output of you deployed application.  If you de
 
 ## View Logs:
 
-akash provider lease-logs  --dseq $AKASH_DSEQ   --gseq $AKASH_GSEQ   --oseq $AKASH_OSEQ   --provider $AKASH_PROVIDER --from $AKASH_KEY_NAME  --node $AKASH_NODE
+akash provider lease-logs --dseq $AKASH_DSEQ --gseq $AKASH_GSEQ \  
+--oseq $AKASH_OSEQ --provider $AKASH_PROVIDER --from $AKASH_KEY_NAME --node $AKASH_NODE
 
 To view the status of a particular service defined in your deploy.yml files you run the following command
 
@@ -240,5 +247,6 @@ To add more funds to your deployment's escrow do the following:
 ## Deposit to Escrow Balance:
 
 ```  
-akash tx deployment deposit 5000000uakt --owner $AKASH_ACCOUNT_ADDRESS  --dseq $AKASH_DSEQ  --from  $AKASH_KEY_NAME  --fees 5000uakt --chain-id akashnet-2 --node $AKASH_NODE  
+akash tx deployment deposit 5000000uakt --owner $AKASH_ACCOUNT_ADDRESS  \  
+--dseq $AKASH_DSEQ  --from  $AKASH_KEY_NAME  --fees 5000uakt --chain-id akashnet-2 --node $AKASH_NODE  
 ```  
