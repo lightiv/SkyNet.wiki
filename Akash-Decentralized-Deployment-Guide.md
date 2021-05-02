@@ -61,70 +61,8 @@ pagination:
 Ok so there is more to it than what I showing you here. Visit [Akash's Awesome Akash](https://github.com/ovrclk/awesome-akash) examples of deployments
 
 The following deploy.yml file will deploy an Akash RPC/API node
----
-version: "2.0"  
-  
-services:  
-  akash:  
-    image: tombeynon/akash-archive-node:v0.0.6  
-    env:  
-      - AKASH_MONIKER=skynet  
-      #- AKASH_PRUNING=nothing  
-      #- AKASH_MINIMUM_GAS_PRICES=0.025uakt  
-      #- AKASH_NETWORK=mainnet  
-      #- AKASH_SEEDS=http://127.0.0.1,http://8.8.8,8  
-      #- BOOTSTRAP=1  
-      #- SNAPSHOT_URL=http://rpc01-skynet.paullovette.com/akash/akashnet-2_2021-04-29.tar  
-      #- AKASH_RPC_LADDR=tcp://0.0.0.0:26657  
-      #- AKASH_FASTSYNC_VERSION=v2  
-      #- AKASH_STATESYNC_ENABLED=true  
-      #- AKASH_STATE_SYNC_SNAPSHOT_INTERVAL=500  
-    expose:  
-      - port: 8080  
-        as: 80  
-        to:  
-          - global: true  
-      - port: 26656  
-        to:  
-          - global: true  
-      - port: 26657  
-        to:  
-          - global: true  
-      - port: 1317  
-        to:  
-          - global: true  
-      - port: 9090  
-        to:  
-          - global: true  
-  
-profiles:  
-  compute:  
-    akash:  
-      resources:  
-        cpu:  
-          units: 1  
-        memory:  
-          size: 2Gi  
-        storage:  
-          size: 128Gi  
-  placement:  
-    dcloud:  
-      attributes:  
-        host: akash  
-      signedBy:  
-        anyOf:  
-          - akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63  
-      pricing:  
-        akash:  
-          denom: uakt  
-          amount: 5000  
-  
-deployment:  
-  akash:  
-    dcloud:  
-      profile: akash  
-      count: 1  
-```  
+
+[Deployment Yaml ](https://github.com/lightiv/akash-archive-node/blob/master/deploy.yml)  
 
 ## Create the Deployment
 
@@ -142,3 +80,81 @@ akash tx cert create client --chain-id $AKASH_CHAIN_ID --keyring-backend $AKASH_
 
 NOTE: You only create this once.  It is stored on your local PC in the ~/.akash/<$AKASH_ACCOUNT_ADDRESS>.pem.  Copy this certificate to any machine you will deploy from.
 
+
+***
+
+## Deploy Request for Providers to bid to Host Application
+```  
+akash tx deployment create deploy.yml --from $AKASH_KEY_NAME --node $AKASH_NODE --chain-id $AKASH_CHAIN_ID --fees 5000uakt -y
+```  
+
+The above will create the actual deployment request on the Akash DeCloud.  With the resulting output you need to capture the DSEQ, OSEQ and GSEQ.  Add them to the following variables:
+```  
+AKASH_DSEQ=440665
+AKASH_OSEQ=1
+AKASH_GSEQ=1
+``` 
+
+The second most important thing is to know how to close a deployment.  This command closes the deployment and releases any escrowed AKT back to your funding account and prevents tokens form being sent to the provider that was hosting the deployment.
+
+## Close a Deployment:
+```  
+akash tx deployment close --dseq $AKASH_DSEQ \
+ --fees 5000uakt \
+ --from $AKASH_KEY_NAME \
+ --owner $AKASH_ACCOUNT_ADDRESS  \
+ --chain-id $AKASH_CHAIN_ID \
+ --node http://akt-rpc01.paullovette.com:32048 -y
+```
+## View the Deployment:  
+```  
+akash query deployment get -o text --owner $AKASH_ACCOUNT_ADDRESS --node $AKASH_NODE --dseq $AKASH_DSEQ  
+```  
+## Verify order Creation:  
+```  
+akash query market order get -o text --node $AKASH_NODE --owner $AKASH_ACCOUNT_ADDRESS --dseq $AKASH_DSEQ --oseq $AKASH_OSEQ --gseq $AKASH_GSEQ 
+```  
+
+## View Bids:  
+
+View Provider bids to host your deployment  
+``` 
+akash query market bid list --owner=$AKASH_ACCOUNT_ADDRESS --node $AKASH_NODE --dseq $AKASH_DSEQ -o text  
+```  
+
+Select a provider from the listed BIDs and assign the Provider/Owner address to the following:  
+```  
+AKASH_PROVIDER=<PROVIDER_ADDRESS>  
+```  
+
+Verify Setting:  
+```  
+echo $AKASH_PROVIDER  
+```  
+
+Output:  
+```  
+<PROVIDER_ADDRESS>  
+```  
+
+## Create Your Lease:  
+Now that you have created the deployment and selected a Provider to host your deployment you need to create a lease. I think of this as the contract between the Provider and the Tenant  
+
+```  
+akash tx market lease create --chain-id $AKASH_CHAIN_ID \  
+  --node $AKASH_NODE --owner $AKASH_ACCOUNT_ADDRESS \  
+  --dseq $AKASH_DSEQ --gseq $AKASH_GSEQ --oseq $AKASH_OSEQ \  
+  --provider $AKASH_PROVIDER --from $AKASH_KEY_NAME --fees 5000uakt   
+```  
+The above will produce a large output.
+
+## View the Lease  
+```
+akash query market lease list --owner $AKASH_ACCOUNT_ADDRESS --node $AKASH_NODE --dseq $AKASH_DSEQ -o text 
+```
+
+## Upload the Manifest:  
+```  
+akash provider send-manifest deploy.yml --node $AKASH_NODE --dseq $AKASH_DSEQ --provider $AKASH_PROVIDER --home ~/.akash --from $AKASH_KEY_NAME
+```  
+there will be no output
