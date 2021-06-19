@@ -92,6 +92,7 @@ Set new user's login shell to bash
 
 `sudo apt update`   
 `sudo apt upgrade`  
+`sudo apt install jq`  
 `sudo apt install unzip`  
 `sudo apt install net-tools`  
 `sudo apt install -y build-essential libssl-dev`  
