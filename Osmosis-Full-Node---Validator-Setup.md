@@ -213,7 +213,7 @@ sudo rm -rf /usr/local/go
 # Install the latest version of Go using this helpful script 
 curl https://raw.githubusercontent.com/canha/golang-tools-install-script/master/goinstall.sh | bash
 ```
-# Verify/Update environment variables to include go
+### Verify/Update environment variables to include go
 
 The Go installation may have added the following to you .bashrc.  To check this:
 ```
@@ -231,16 +231,15 @@ export DAEMON_NAME=osmosisd
 export DAEMON_HOME=/home/lightiv/.osmosisd
 ```
 
-```
-#### Verify go is installed
+### Verify go is installed
 ```
 go version
-# Should return go version go1.16.4 linux/amd64 (or current release verion)
 ```
+###  Should return go version go1.16.4 linux/amd64 (or current release verion)
 
-### Now for what we came here for!
+## Now for what we came here for!
 
-##### Install the Osmosis Sentry (Full) Node 
+### Install the Osmosis Sentry (Full) Node 
 
 Get the Omosis Code
 ```
