@@ -241,6 +241,7 @@ go version
 ### Now for what we came here for!
 
 ##### Install the Osmosis Sentry (Full) Node 
+
 Get the Omosis Code
 ```
 git clone https://github.com/osmosis-labs/osmosis
@@ -276,14 +277,26 @@ If you haven't done so already, please save the mainnet chain-id to your client.
 osmosisd config chain-id osmosis-1
 ```
 
-#### Initialize your Node
+#### Initialize your Node:
 ```
 osmosisd init --chain-id=osmosis-1 <YOUR_MONIKER>
 ```
 
+The above command will create the necessary configurations under ~/.osmosisd with the below structure:  
+
+├── config  
+│ ├── app.toml  
+│ ├── config.toml  
+│ ├── genesis.json  
+│ ├── node_key.json  
+│ └── priv_validator_key.json  
+└── data  
+└── priv_validator_state.json  
+
 #### Download the genesis file
 ```
-https://github.com/osmosis-labs/networks/blob/main/osmosis-1/genesis.json?raw=true
+cd $HOME/.osmosisd/config/
+curl https://github.com/osmosis-labs/networks/blob/main/osmosis-1/genesis.json?raw=true > $HOME/.osmosisd/config/genesis.json
 ```
 
 #### Install and setup Cosmovisor
@@ -314,7 +327,6 @@ Cosmovisor requires some ENVIRONMENT VARIABLES be set in order to function prope
 ```
 cp $GOPATH/bin/osmosisd ~/.osmosisd/cosmovisor/genesis/bin
 ```
-
 
 Configure some extra client settings:
 
@@ -353,30 +365,9 @@ For Both:
 
 ### app.toml notes:
 
-To prevent spam transactions edit the following entry:
+Do not change the following setting in your app.toml:
 
-```minimum-gas-prices = "0.025uakt"```
-
-***
-### SENTRY NODE INSTALL - VALIDATOR INSTALLATION IF AFTER THIS SECTION
-
-#### Initialize the blockchain:
-
-```
-cd ~/
-akash init <GIVE_YOUR_SENTRY_A_NAME> --chain-id akashnet-1
-```
-
-The above command will create the necessary configurations under ~/.akash with the below structure:  
-
-├── config  
-│ ├── app.toml  
-│ ├── config.toml  
-│ ├── genesis.json  
-│ ├── node_key.json  
-│ └── priv_validator_key.json  
-└── data  
-└── priv_validator_state.json  
+```minimum-gas-prices = ""```
 
 ### Configues NGINX Rate Control for DDoS protection only on our Sentries and not the Validator because the Validator only talks to our Sentries  
 
@@ -527,43 +518,54 @@ This concludes the Sentry configuration.
 
 ***
 
-### VALIDATOR NODE INSTALL - SENTRY INSTALLATION IS ABOVE THIS SECTION  
+### VALIDATOR NODE INSTALL - SENTRY/FULL NODE INSTALLATION IS ABOVE THIS SECTION  
 
 #### Create a key for validating
 
 We are going for most secure so we are using a **Ledger Nano S or X** is fine.
 
-**Note:** When using the Ledger to create your keys and validator, you will run all the commands from your personal PC.  Once created you will copy you priv_validator_key.json to your validator server in the cloud.  **YOU NEVER START THE VALIDATOR ON YOUR PERSONAL PC!!!!** This will keep you from double signing!!!!
+**Note:** When using the Ledger to create your keys and validator, you will run all the commands from your personal PC.  Once created you will copy your ```priv_validator_key.json``` and ```node_key.json``` to your validator server in the cloud.  **YOU NEVER START THE VALIDATOR ON YOUR PERSONAL PC!!!!** This will keep you from double signing!!!!
 
-Install your Ledger as instructed by the Ledger team to your PC (not via a VM).  Install the Cosmos app to your Ledger device using Ledger Live.  I had to install the Windows version of Akash for the Ledger to be accessible to create the address.  If you are Linux, just install the Ledger there (not in a VM).  Trying to use it connected to an Oracle VirtualBox VM would not work.
+Install your Ledger as instructed by the Ledger team to your PC.  Install the Cosmos app to your Ledger device using Ledger Live.  If you are on Linux, just install the Ledger there (not in a VM).  Trying to use it connected to an Oracle VirtualBox VM would not work BUT with Osmosis it worked fine.  I just connect the Ledger to the VM and osmosisd recognized it with issue.
 
 **Important:** For the Ledger key there will be no mnemonic or keyring passphrase.  This is all handled on the Ledger. You will need to have the Ledger connected and opened to the Cosmos App to execute transactions from your personal PC.  
 
-Lets create our first key.  Note that I had already created and Akash address with my Ledger and running the following command grabbed it.  
+Lets create our first key. 
 
-```akash keys add <GIVE_YOUR_KEY_A_NAME> --ledger```
+```osmosisd keys add <GIVE_YOUR_KEY_A_NAME> --ledger```
+
+**For non-ledger key**
+```osmosisd keys add <GIVE_YOUR_KEY_A_NAME>```
 
 ### Create our Validator 
 
-The command should look like this but I kept getting an error so I just ran ```akash tendermint show-validator``` and replaced the ```$(akash tendermint show-validator)``` with the actual key.  See the 'or' below:
-
 ```
-akash tx staking create-validator --amount=1000000uakt --pubkey=$(akash tendermint show-validator) --moniker="<GIVE_YOUR_VALIDATOR_A_NAME>" --chain-id=akashnet-1 --commission-rate="0.10" --commission-max-rate="0.20" --commission-max-change-rate="0.01" --min-self-delegation="1" --fees 5000uakt --ledger --from=<KEY_NAME_YOU_GAVE_ABOVE> --node http://rpc01-skynet.paullovette.com:26657/
+osmosisd tx staking create-validator \
+  --amount=1000000uosmo \
+  --pubkey=$(osmosisd tendermint show-validator) \
+  --moniker="<GIVE IT A NAME>" \
+  --chain-id=osmosis-1 \
+  --commission-rate="0.05" \
+  --commission-max-rate="0.20" \
+  --commission-max-change-rate="0.05" \
+  --min-self-delegation="1" \
+  --details="<ENTER DETAILS ABOUT YOUR VALIDATOR>" \
+  --security-contact="<EMAIL ADDRESS - THIS IS OPTIONAL>" \
+  --website="<WEBSITE - THIS IS OPTIONAL>" \
+  --identity=<KEYBASE ID - THIS IS OPTIONAL> \
+  --from=<YOUR KEY NAME>
+
 ```  
-or  
-```
-akash tx staking create-validator --amount=1000000uakt --pubkey=akashvalconspub1<ADDRESS> --moniker="<GIVE_YOUR_VALIDATOR_A_NAME>" --chain-id=akashnet-1 --commission-rate="0.10" --commission-max-rate="0.20" --commission-max-change-rate="0.01" --min-self-delegation="1" --fees 5000uakt --ledger --from=<KEY_NAME_YOU_GAVE_ABOVE> --node http://rpc01-skynet.paullovette.com:26657/
-```
 
-The above should have been successful.  If not, reach out to me on Telegram, [@SkyNet_Validators](https://t.me/SkyNet_Validators) and or on our Akash Discord channel, ```#validators-mainnet```  
+The above should have been successful.  If not, reach out to me on Telegram, [@SkyNet_Validators](https://t.me/SkyNet_Validators) and or in the Osmosis Discord channel, ```#validators```  
 
 ### Edit our Validator to personalized it
 
 ```
-akash tx staking edit-validator --identity=<KEYBASE_ID> --details "<YOUR_PERSONALIZED_MESSAGE>" --security-contact "<EMAIL_ADDRESS" --website "<WEBSITE>" --fees 5000uakt --ledger --indent --moniker <GIVE_YOUR_VALIDATOR_A_NAME> --from <KEY_NAME_YOU_GAVE_ABOVE> --chain-id akashnet-2 --node http://rpc01-skynet.paullovette.com:26657/
+osmosisd tx staking edit-validator --identity=<KEYBASE_ID> --details "<YOUR_PERSONALIZED_MESSAGE>" --security-contact "<EMAIL_ADDRESS" --website "<WEBSITE>" --fees 5000uakt --ledger --indent --moniker <GIVE_YOUR_VALIDATOR_A_NAME> --from <KEY_NAME_YOU_GAVE_ABOVE>
 ```
 
-If you want an image for your validator, create an account at https://keybase.io and add a profile picture.  Then add it to the above command ```'--identity='```.  It will take a littlb bit of time to show in the explorer.
+If you want an image for your validator, create an account at https://keybase.io and add a profile picture.  Then add it to the above command ```'--identity='```.  It will take a little bit of time to show in the explorer.
 
 ***
 
@@ -571,43 +573,50 @@ If you want an image for your validator, create an account at https://keybase.io
 
 Our preferred method is to use a service to start the node
 
-Fetch akash location path and use it for 'WorkingDirectory' & 'ExecStart' in the next step
+Fetch osmosisd location path and use it for 'WorkingDirectory' & 'ExecStart' in the next step
 
-```which akash```
+```which osmosisd```
 
 The above command will output the following:
 
-```/usr/bin/akash```
+```/usr/bin/osmosisd```
 
 Make akash a system service
 
-```sudo nano /lib/systemd/system/akash.service```
+```sudo nano /lib/systemd/system/osmosisd.service```
 
-Paste the following into the above akash.service files:  
+Paste the following into the above osmosisd.service files:  
 
 ```
 [Unit]
-Description=Akash Daemon
+Description=Osmosis Daemon
 After=network-online.target
-StartLimitIntervalSec=0
 
 [Service]
-Type=simple
+User=$USER
+ExecStart=$(which cosmovisor) start
 Restart=always
-User=<LOGON_USER_NAME>
-TimeoutStopSec=90s
-LimitNOFILE= 65530
-WorkingDirectory=/usr/bin
-ExecStart=/usr/bin/akash start
+RestartSec=3
+LimitNOFILE=65530
+
+Environment="DAEMON_HOME=$HOME/.osmosisd"
+Environment="DAEMON_NAME=osmosisd"
+Environment="DAEMON_ALLOW_DOWNLOAD_BINARIES=false"
+Environment="DAEMON_RESTART_AFTER_UPGRADE=true"
 
 [Install]
-WantedBy=multi-user.target  
+WantedBy=multi-user.target 
 ```
 
 Enable and start the system service using:  
 ```
-sudo systemctl enable akash.service
-sudo systemctl start akash.service
+sudo systemctl enable osmosisd.service
+sudo systemctl start osmosisd.service
+```
+
+You can verify osmosis started properly with:
+```
+sudo systemctl status osmosisd
 ```
 
 ***
