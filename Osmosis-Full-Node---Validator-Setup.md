@@ -232,7 +232,7 @@ export DAEMON_HOME=/home/lightiv/.osmosisd
 ```
 
 ```
-### Verify go is installed
+#### Verify go is installed
 ```
 go version
 # Should return go version go1.16.4 linux/amd64 (or current release verion)
