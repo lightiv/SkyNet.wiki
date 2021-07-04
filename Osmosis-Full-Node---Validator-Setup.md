@@ -344,12 +344,12 @@ This tells the node whether to gossip via "peer-exchange reactor" your validator
 For a Validator:  
 
         pex = false                   # This will keep your validator private  
-        max_open_connections = 3      # These are for you Sentries only  
+        max_open_connections = 3      # These connections are for 3rd parties such as Exchanges and Wallet providers.  These connections will be blocked by the firewall.  We only connect to our sentries.  
 
 For a Sentry:     
 
         pex = true                     # We want to share these to make the network resilient and connections available  
-        max_open_connections = 20      # These connections are for other nodes and 3rd parties such as Exchanges and Wallet providers
+        max_open_connections = 20      # These connections are for 3rd parties such as Exchanges and Wallet providers
         private_peer_ids = <TENDERMINT_NODE_ID_OF_YOUR_VALIDATOR>  # Prevents your Validator node address from being gossiped by the Sentry
         laddr = "tcp://0.0.0.0:26667"  #Note we have to change the default 26657 to 26667 for NGINX rate control (DDoS protection) config coming later. 
         persistent_peers = <PEERS_PROVIDED_BY_AKASH_AND_YOUR_VALIDATORS_AND_SENTRIES> # You will open connections to the servers in this list
@@ -359,7 +359,6 @@ For Both:
         unconditional_peer_ids = "<YOUR_VALIDATORS_AND_SENTRIES>"  # NOTE: These are the **Tendermint Node IDs and not IP address** - Always accept connections  
         prometheus = true                  # Allow monitoring metrics via Prometheus
         prometheus_listen_addr = ":26660"  # Uncomment this to set the listening port for prometheus
-        max_open_connections = 20          # These are for public connections
 
 
 ### app.toml notes:
