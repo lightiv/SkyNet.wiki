@@ -59,7 +59,7 @@ export PATH=$PATH:/usr/local/go/bin:$HOME/go/bin
 
 # Setup Cosmovisor
 export DAEMON_NAME=osmosisd
-export DAEMON_HOME=/home/lightiv/.osmosisd
+export DAEMON_HOME=/home/<LOGGED ON USER>/.osmosisd
 EOF
 
 source $HOME/.profile
@@ -228,7 +228,7 @@ export PATH=$PATH:/usr/local/go/bin:$HOME/go/bin
 ```
 # Setup Cosmovisor
 export DAEMON_NAME=osmosisd
-export DAEMON_HOME=/home/lightiv/.osmosisd
+export DAEMON_HOME=/home/<LOGGED ON USER>/.osmosisd
 ```
 
 ### Verify go is installed
