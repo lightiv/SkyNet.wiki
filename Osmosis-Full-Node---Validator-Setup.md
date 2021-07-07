@@ -295,7 +295,7 @@ The above command will create the necessary configurations under ~/.osmosisd wit
 #### Download the genesis file
 ```
 cd $HOME/.osmosisd/config/
-curl https://github.com/osmosis-labs/networks/blob/main/osmosis-1/genesis.json?raw=true > $HOME/.osmosisd/config/genesis.json
+curl https://github.com/osmosis-labs/networks/raw/main/osmosis-1/genesis.json > $HOME/.osmosisd/config/genesis.json
 ```
 
 #### Install and setup Cosmovisor
