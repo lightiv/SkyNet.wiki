@@ -510,7 +510,7 @@ Confirm there are no errors in the file
 
 Restart nginx:  
 
-```sudo systemctl restart ngnix```
+```sudo systemctl restart nginx```
 
 This concludes the Sentry configuration.
 
