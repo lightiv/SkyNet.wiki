@@ -263,10 +263,10 @@ This should output the following:
 ```
 name: osmosis
 server_name: osmosisd
-version: '"1.0.1"'
-commit: a20dab6d638da0883f9fbb9f5bd222affb8700ad
+version: 3.1.0
+commit: 13916d1e10bca718b6ea7f4b84715710bc319e6d
 build_tags: netgo,ledger
-go: go version go1.16.3 darwin/amd64
+go: go version go1.16.6 linux/amd64
 ```
 #### Save your Chain ID in osmosisd config
 Osmosis reintroduces the client-side config that was removed in earlier Stargate versions of the Cosmos SDK.
