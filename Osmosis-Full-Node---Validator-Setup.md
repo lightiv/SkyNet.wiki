@@ -245,7 +245,7 @@ Get the Omosis Code
 ```
 git clone https://github.com/osmosis-labs/osmosis
 cd osmosis
-git checkout v1.0.1
+git checkout v3.1.0
 ```
 
 ####  Install Osmosisd
