@@ -375,13 +375,13 @@ Install nginx web server:
 
 Backup the original nginx.conf:
 
-```sudo cp /etc/nginx/nginx.conf /etc/nginx/nginx.conf_original```
+```sudo cp //etc/nginx/sites-available/default /etc/nginx/sites-available/default_original```
 
 Open the nginx configuration file:  
 
-```sudo nano /etc/nginx/nginx.conf```
+```sudo nano /etc/nginx/sites-available/default```
 
-Replace the contents of /etc/nginx/nginx.conf with the following:  
+Replace the contents of /etc/nginx/sites-available/default with the following:  
 
 ```
 user www-data;
