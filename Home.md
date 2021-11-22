@@ -1,4 +1,4 @@
-![SkyNet | Validators](http://skynet.paullovette.com/wp-content/uploads/2021/03/SkyNet-Full-Logo-1500x500-Twitter-Cover.png)
+![SkyNet | Validators](![SkyNet | Validators](https://skynet-images.s3.filebase.com/SkyNet%20Validators%20Logo%20-%20White.png))
 # Welcome to the SkyNet wiki!
 
 ### This repository is for all things Akash & Althea Gravity Bridge and to document my contributions to these projects. 
